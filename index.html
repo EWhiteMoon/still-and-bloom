@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Still & Bloom — không gian cá nhân để quản lý tài chính, kế hoạch, ước mơ và thói quen."><meta name="theme-color" content="#F3EEE4">
+<title>Still & Bloom — Personal Life Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F3EEE4;--paper:#FBF8F1;--navy:#2E3430;--blue:#7F95A3;--gold:#B8A07A;--pink:#CFA3A0;--text:#3B403D;--muted:#82877F;--line:#E3DCCD;--green:#8A9F8B;--red:#B9775F;--soft:#ECE6D8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141B24;--paper:#1B2430;--navy:#E6E9EE;--blue:#8FA3B8;--gold:#C9AE7C;--pink:#D79AA3;--text:#C9D0D8;--muted:#8D96A0;--line:#2B3644;--green:#8FB093;--red:#D9908A;--soft:#232E3B;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141B24;--paper:#1B2430;--navy:#E6E9EE;--blue:#8FA3B8;--gold:#C9AE7C;--pink:#D79AA3;--text:#C9D0D8;--muted:#8D96A0;--line:#2B3644;--green:#8FB093;--red:#D9908A;--soft:#232E3B;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,-apple-system,"Segoe UI",sans-serif;font-size:13px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;color:var(--navy);font-weight:600;margin:0}
+h1{font-size:clamp(28px,3.4vw,38px)}h3{font-size:20px;margin-bottom:12px}
+small{display:block;color:var(--muted);font-size:11px;margin-top:3px}
+.app{display:flex;min-height:100vh}
+.side{width:220px;background:var(--paper);border-right:1px solid var(--line);padding:26px 14px;flex-shrink:0;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{font:600 26px "Cormorant Garamond",Georgia,serif;color:var(--navy);padding:0 10px 18px}
+.brand small{font:10px Inter;letter-spacing:3px;color:var(--gold)}
+.nv{border:0;background:none;display:flex;gap:11px;align-items:center;width:100%;text-align:left;padding:11px 10px;border-radius:9px;color:var(--muted);margin:2px 0}
+.nv.on{background:var(--soft);color:var(--navy);font-weight:600}.nv span{width:20px;text-align:center;font-size:16px}
+.pill{margin-top:auto;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:11px;background:var(--bg);text-align:left;width:100%}
+.pill b{display:block;margin-bottom:2px}.ok{color:var(--green)}.bad{color:var(--red)}.warn{color:var(--gold)}
+.main{flex:1;min-width:0;padding:32px clamp(14px,4vw,52px) 40px;max-width:1300px;margin:auto}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:22px;flex-wrap:wrap}
+.eye{font-size:10px;letter-spacing:2.5px;color:var(--gold);font-weight:600;margin-bottom:6px}
+.head p{margin:6px 0 0;color:var(--muted)}
+.g2,.g3,.g4{display:grid;gap:14px;margin-bottom:14px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:14px;min-width:0}
+.g2 .card,.g3 .card,.g4 .card{margin-bottom:0}
+.val{font:600 clamp(20px,2.2vw,27px) "Cormorant Garamond",Georgia,serif;color:var(--navy);margin-top:8px;overflow-wrap:anywhere}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}.ch h3{margin:0}
+.btn{background:var(--navy);color:var(--bg);border:0;padding:9px 14px;border-radius:8px;font-size:12px;white-space:nowrap}
+.btn.s{background:var(--soft);color:var(--navy);border:1px solid var(--line)}.btn.d{background:var(--red);color:#fff}
+.lk{border:0;background:none;color:var(--blue);font-size:12px;padding:4px}
+.tb{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.mn{display:flex;align-items:center;gap:8px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:var(--navy);font-weight:600}.mn button{border:0;background:none;font-size:20px;color:var(--blue)}
+input,select,textarea{border:1px solid var(--line);background:var(--paper);padding:9px 10px;border-radius:8px;max-width:100%}
+textarea{width:100%;min-height:70px;resize:vertical}
+.bar{height:7px;border-radius:9px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;border-radius:9px;background:var(--green)}
+.br{display:grid;grid-template-columns:120px 1fr auto;gap:10px;align-items:center;margin:11px 0;font-size:12px}
+.li{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--line)}.li:last-child{border:0}.li.c{cursor:pointer}
+.gr{flex:1;min-width:0}.gr b{font-weight:600}.pos{color:var(--green)}.neg{color:var(--red)}
+.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.empty{text-align:center;color:var(--muted);padding:20px}.empty i{display:block;font-style:normal;font-size:24px;color:var(--pink)}
+.donut{width:150px;height:150px;border-radius:50%;margin:8px auto 14px;display:grid;place-items:center}
+.donut>div{width:98px;height:98px;border-radius:50%;background:var(--paper);display:grid;place-items:center;text-align:center;font-weight:600;color:var(--navy);font-size:12px;padding:4px}
+.cols{display:flex;gap:10px;align-items:flex-end;height:130px}.cols div{flex:1;text-align:center;font-size:10px;color:var(--muted)}.cols span{display:flex;gap:3px;align-items:flex-end;height:100px;justify-content:center}.cols i{width:40%;max-width:20px;border-radius:4px 4px 0 0;min-height:2px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:8px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{color:var(--muted);font-weight:500}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}.wd{text-align:center;color:var(--muted);font-size:11px;padding:6px}
+.cd{min-height:84px;border:1px solid var(--line);background:var(--paper);border-radius:7px;padding:5px;text-align:left;display:flex;flex-direction:column;gap:3px;min-width:0;overflow:hidden}
+.cd.sel{border:2px solid var(--blue)}.cd.td b{color:var(--red)}.cd em{font-style:normal;font-size:9px;color:var(--muted)}
+.cd u{text-decoration:none;font-size:9px;border-radius:3px;padding:2px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}.cd .hol{background:var(--red)}
+.tree{height:420px;position:relative;max-width:620px;margin:0 auto;overflow:hidden;border-radius:20px;background:radial-gradient(ellipse at 50% 100%,rgba(223,169,176,.28),transparent 65%)}
+.tree svg{position:absolute;inset:0;width:100%;height:100%}
+.orb{position:absolute;width:54px;height:54px;border-radius:50%;border:1px solid rgba(255,255,255,.7);font-size:20px;display:grid;place-items:center;transform:translate(-50%,-50%);z-index:2;box-shadow:inset -6px -8px 14px rgba(0,0,0,.08),0 6px 14px rgba(120,80,100,.25);animation:sw 5s ease-in-out infinite;color:#24364B;padding:0}
+.orb:after{content:"";position:absolute;top:8px;left:11px;width:14px;height:8px;border-radius:50%;background:rgba(255,255,255,.7);transform:rotate(-30deg)}
+.orb small{position:absolute;top:100%;margin:2px 0 0;font-size:9px;white-space:nowrap;max-width:90px;overflow:hidden;text-overflow:ellipsis;color:var(--navy)}
+@keyframes sw{50%{transform:translate(-50%,-47%)}}
+.petal{position:absolute;top:-20px;width:9px;height:9px;border-radius:9px 0 9px 0;background:var(--pink);opacity:.8;animation:fall linear infinite;z-index:1;pointer-events:none}
+@keyframes fall{to{transform:translate(60px,460px) rotate(360deg);opacity:0}}
+.harvest{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.harvest>div{border:1px solid var(--line);border-radius:12px;padding:12px;background:linear-gradient(180deg,var(--paper),var(--soft))}
+.shade{position:fixed;inset:0;background:rgba(15,22,32,.5);z-index:30;display:grid;place-items:center;padding:14px}
+.modal{width:min(450px,100%);max-height:90vh;overflow:auto;background:var(--paper);border-radius:16px;padding:22px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}.field label{font-size:11px;color:var(--muted)}
+.acts{display:flex;justify-content:flex-end;gap:8px;margin-top:16px;flex-wrap:wrap}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));right:20px;background:var(--navy);color:var(--bg);padding:11px 16px;border-radius:9px;z-index:60}
+.burst{position:fixed;inset:0;z-index:50;display:grid;place-items:center;pointer-events:none;font-size:80px;animation:bu 2.4s ease-out forwards}
+@keyframes bu{0%{opacity:0;transform:scale(.4)}25%{opacity:1;transform:scale(1.15)}100%{opacity:0;transform:scale(1.4) translateY(-60px)}}
+.chk{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}.chk input{width:17px;height:17px;accent-color:var(--green)}.done{text-decoration:line-through;color:var(--muted)}
+.hm{display:flex;gap:3px}.hm i{width:11px;height:11px;border-radius:3px;background:var(--soft)}.hm i.y{background:var(--green)}
+.mob{display:none}
+body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .35 0 0 0 0 .25 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.card{border-radius:10px;box-shadow:0 1px 0 rgba(60,50,30,.05)}
+.head h1:after{content:"";display:block;width:44px;height:2px;background:var(--gold);margin-top:10px}
+.seal{display:inline-grid;place-items:center;width:24px;height:24px;background:var(--red);color:#FBF8F1;font:600 14px serif;border-radius:3px;margin-right:8px;transform:rotate(-4deg);vertical-align:2px}
+.btn{border-radius:6px}.mn,input,select,textarea{border-radius:6px}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:1fr}.side{width:180px}}
+@media(max-width:680px){.side{display:none}.g2{grid-template-columns:1fr}.main{padding:20px 12px calc(84px + env(safe-area-inset-bottom,0px))}
+.mob{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);z-index:20;overflow-x:auto;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.mob button{flex:1;min-width:58px;border:0;background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px}.mob button.on{color:var(--navy);font-weight:600}.mob span{font-size:17px}
+.cd{min-height:58px;padding:3px}.cd u{display:none}.br{grid-template-columns:80px 1fr auto}}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/htm@3.1.1/dist/htm.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+const {useState,useEffect,useMemo,useRef}=React, h=htm.bind(React.createElement);
+const pad=n=>String(n).padStart(2,"0"), ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()), today=()=>ymd(new Date());
+const P=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d||1)};
+const addD=(s,n)=>{const d=P(s);d.setDate(d.getDate()+n);return ymd(d)};
+const addM=(s,n)=>{const d=P(s+"-01");d.setMonth(d.getMonth()+n);return ymd(d).slice(0,7)};
+const money=n=>new Intl.NumberFormat("vi-VN").format(Math.round(n||0))+" ₫";
+const uid=()=>Math.random().toString(36).slice(2,9)+Date.now().toString(36).slice(-4);
+const sum=(a,f)=>a.reduce((s,x)=>s+f(x),0);
+const WD=["T2","T3","T4","T5","T6","T7","CN"];
+const fmtM=m=>"Tháng "+Number(m.slice(5))+"/"+m.slice(0,4);
+
+/* ===== Lịch âm Việt Nam (thuật toán Hồ Ngọc Đức, múi giờ UTC+7) ===== */
+const IN=Math.floor;
+function jdn(d,m,y){const a=IN((14-m)/12),yy=y+4800-a,mm=m+12*a-3;return d+IN((153*mm+2)/5)+365*yy+IN(yy/4)-IN(yy/100)+IN(yy/400)-32045}
+function newMoon(k){const T=k/1236.85,T2=T*T,T3=T2*T,r=Math.PI/180;let J=2415020.75933+29.53058868*k+0.0001178*T2-0.000000155*T3+0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*r);
+const M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3,Mp=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3,F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;
+const C=(0.1734-0.000393*T)*Math.sin(M*r)+0.0021*Math.sin(2*r*M)-0.4068*Math.sin(Mp*r)+0.0161*Math.sin(r*2*Mp)-0.0004*Math.sin(r*3*Mp)+0.0104*Math.sin(r*2*F)-0.0051*Math.sin(r*(M+Mp))-0.0074*Math.sin(r*(M-Mp))+0.0004*Math.sin(r*(2*F+M))-0.0004*Math.sin(r*(2*F-M))-0.0006*Math.sin(r*(2*F+Mp))+0.001*Math.sin(r*(2*F-Mp))+0.0005*Math.sin(r*(2*Mp+M));
+const dt=T<-11?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3:-0.000278+0.000265*T+0.000262*T2;return J+C-dt}
+const nm=k=>IN(newMoon(k)+0.5+7/24);
+function sunL(d){const j=d-0.5-7/24,T=(j-2451545)/36525,T2=T*T,r=Math.PI/180,M=357.5291+35999.0503*T-0.0001559*T2-0.00000048*T*T2,L0=280.46645+36000.76983*T+0.0003032*T2;
+const DL=(1.9146-0.004817*T-0.000014*T2)*Math.sin(r*M)+(0.019993-0.000101*T)*Math.sin(r*2*M)+0.00029*Math.sin(r*3*M);let L=(L0+DL-0.00569-0.00478*Math.sin(r*(125.04-1934.136*T)))*r;L-=Math.PI*2*IN(L/(Math.PI*2));return IN(L/Math.PI*6)}
+function m11(y){const k=IN((jdn(31,12,y)-2415021)/29.530588853);let n=nm(k);if(sunL(n)>=9)n=nm(k-1);return n}
+function leapOff(a){const k=IN((a-2415021.076998695)/29.530588853+0.5);let last=0,i=1,arc=sunL(nm(k+i));do{last=arc;i++;arc=sunL(nm(k+i))}while(arc!=last&&i<14);return i-1}
+const lcache={};
+function lunar(ds){if(lcache[ds])return lcache[ds];const [y,m,d]=ds.split("-").map(Number),dn=jdn(d,m,y),k=IN((dn-2415021.076998695)/29.530588853);let ms=nm(k+1);if(ms>dn)ms=nm(k);
+let a=m11(y),b=a,ly;if(a>=ms){ly=y;a=m11(y-1)}else{ly=y+1;b=m11(y+1)}
+const ld=dn-ms+1,diff=IN((ms-a)/29);let lm=diff+11,lp=false;if(b-a>365){const lo=leapOff(a);if(diff>=lo){lm=diff+10;if(diff==lo)lp=true}}
+if(lm>12)lm-=12;if(lm>=11&&diff<4)ly-=1;return lcache[ds]={d:ld,m:lm,y:ly,leap:lp}}
+const SOLAR={"01-01":"Tết Dương lịch","04-30":"Giải phóng miền Nam","05-01":"Quốc tế Lao động","09-02":"Quốc khánh","03-08":"Quốc tế Phụ nữ","10-20":"Phụ nữ Việt Nam","11-20":"Nhà giáo Việt Nam","12-25":"Giáng sinh","02-14":"Valentine"};
+const LUNARH={"1-1":"Mùng 1 Tết","2-1":"Mùng 2 Tết","3-1":"Mùng 3 Tết","15-1":"Rằm tháng Giêng","10-3":"Giỗ Tổ Hùng Vương","15-4":"Phật Đản","5-5":"Tết Đoan Ngọ","15-7":"Vu Lan","15-8":"Tết Trung Thu","23-12":"Ông Táo chầu trời"};
+function holiday(ds){const l=lunar(ds);return [SOLAR[ds.slice(5)],!l.leap&&LUNARH[l.d+"-"+l.m]].filter(Boolean).join(" · ")}
+const lunarTxt=ds=>{const l=lunar(ds);return l.d+"/"+l.m+(l.leap?" nhuận":"")+" âm"};
+
+/* ===== Dữ liệu ===== */
+const SEED=()=>({
+ cats:[["Ăn uống","#D8A4A4"],["Xăng xe","#8298AE"],["Mua sắm","#B9A27A"],["Học tập","#8DA88E"],["Chăm sóc bản thân","#A99ABF"],["Giải trí","#D29A77"],["Khác","#A6A6A0"]].map(([n,c])=>({n,c})),
+ budget:[["Chi phí cố định",2000000,""],["Ngân sách linh hoạt",1000000,""],["Skincare / Cosmetics",250000,"Chăm sóc bản thân"],["Clothing",250000,"Mua sắm"],["Future Reserve",450000,""],["Charity",50000,"Khác"]].map(([n,p,c])=>({id:uid(),n,p,c})),
+ funds:[{id:"f_future",n:"Tiết kiệm tương lai",target:0,due:""},{id:"f_reserve",n:"Quỹ dự phòng",target:0,due:""}],
+ saves:[],dreams:[],events:[],
+ cals:[["Học tập","#71869B"],["Công việc","#24364B"],["Cá nhân","#B99B68"],["Sức khỏe","#829B85"],["Gia đình","#DFA9B0"],["Tài chính","#A99ABF"],["Sự kiện quan trọng","#C98279"]].map(([n,c])=>({n,c})),
+ habits:["Học tập","Đọc sách","Vận động","Chăm sóc bản thân","Nghỉ ngơi"].map(n=>({id:uid(),n})),
+ gcats:["Education","Finance","Health","Personal Development","Career","Relationships","Experiences"],goals:[]});
+const LK="stillbloom_cache_v2";
+function compose(docs){let core=docs.core?JSON.parse(docs.core):{},tx=[],days={};
+ for(const k in docs){if(k.startsWith("tx_"))tx=tx.concat(JSON.parse(docs[k]));else if(k.startsWith("day_"))Object.assign(days,JSON.parse(docs[k]))}
+ tx.sort((a,b)=>b.date.localeCompare(a.date));return {core:{...SEED(),...core},tx,days}}
+function split(s,last){const o={core:JSON.stringify(s.core)},g={};
+ s.tx.forEach(t=>(g["tx_"+t.date.slice(0,7)]=g["tx_"+t.date.slice(0,7)]||[]).push(t));
+ for(const k in s.days){const key="day_"+k.slice(0,7);(g[key]=g[key]||{})[k]=s.days[k]}
+ for(const k in g)o[k]=JSON.stringify(g[k]);
+ for(const k in last)if(!(k in o))o[k]=k.startsWith("tx_")?"[]":"{}";return o}
+async function openStore(){try{const sb=window.__sb;if(!sb)return null;
+ const {data:{session}}=await sb.auth.getSession();if(!session)return null;const me=session.user.id;
+ const pull=async()=>{const {data,error}=await sb.from("app_docs").select("doc_id,content");if(error)throw error;return data};
+ return {id:me,db:{
+  collection:()=>({onSnapshot:(cb,err)=>{let dead=false;
+   const run=async()=>{try{const rows=await pull();if(!dead)cb({metadata:{fromCache:false,hasPendingWrites:false},docs:rows.map(r=>({id:r.doc_id,data:()=>({j:r.content})}))})}catch(e){if(!dead)err(e)}};
+   run();const ch=sb.channel("app_docs_"+me).on("postgres_changes",{event:"*",schema:"public",table:"app_docs",filter:"user_id=eq."+me},run).subscribe();
+   const onFocus=()=>run();window.addEventListener("focus",onFocus);
+   return()=>{dead=true;window.removeEventListener("focus",onFocus);sb.removeChannel(ch)}}}),
+  doc:p=>({set:async v=>{const {error}=await sb.from("app_docs").upsert({user_id:me,doc_id:p.split("/").pop(),content:v.j,updated_at:new Date().toISOString()});if(error)throw error}})}}}catch(e){console.error(e);return null}}
+
+/* ===== Thành phần nhỏ ===== */
+const Ink=()=>h`<svg viewBox="0 0 800 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Tranh thủy mặc: núi xa, mây và hạc" style=${{width:"100%",height:130,display:"block",borderRadius:10,marginBottom:18,background:"var(--soft)"}}>
+<circle cx="610" cy="48" r="22" fill="#B9775F" opacity=".55"/>
+<path d="M0 110 L90 60 L150 95 L240 40 L330 100 L400 70 L500 112 L580 78 L680 105 L760 62 L800 85 V150 H0Z" fill="#7F95A3" opacity=".28"/>
+<path d="M0 128 L120 92 L210 120 L320 85 L430 125 L560 95 L670 126 L800 100 V150 H0Z" fill="#6E8A82" opacity=".35"/>
+<ellipse cx="300" cy="122" rx="190" ry="9" fill="#FBF8F1" opacity=".7"/><ellipse cx="620" cy="132" rx="170" ry="8" fill="#FBF8F1" opacity=".75"/>
+<g fill="none" stroke="#2E3430" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" opacity=".8"><path d="M405 52 C420 44 436 46 448 52 C440 54 430 56 420 58 C428 66 440 70 452 70"/><path d="M420 58 C416 70 406 80 394 86"/><path d="M448 52 L466 44 L469 47"/><path d="M405 52 C395 48 384 50 376 56"/></g></svg>`;
+const Empty=({t})=>h`<div className="empty"><i>✿</i>${t}</div>`;
+const Stat=({l,v,s})=>h`<div className="card"><small style=${{margin:0}}>${l}</small><div className="val">${v}</div><small>${s}</small></div>`;
+const Head=({t,s})=>h`<div className="head"><div><div className="eye">STILL & BLOOM</div><h1>${t}</h1><p>${s}</p></div><small>✦ ${new Date().toLocaleDateString("vi-VN",{weekday:"long",day:"2-digit",month:"long",year:"numeric"})} · ${lunarTxt(today())}</small></div>`;
+const MonthNav=({m,go,unit,label})=>h`<div className="mn"><button onClick=${()=>go(-1)}>‹</button><span>${label||fmtM(m)}</span><button onClick=${()=>go(1)}>›</button></div>`;
+function Modal({title,fields,init,onSave,onClose,onDelete,children,saveText}){
+ const defs={};fields.forEach(x=>{if(x.t==="select")defs[x.k]=x.o[0]});const [f,setF]=useState({...defs,...init});
+ const set=(k,v)=>setF(p=>({...p,[k]:v}));
+ return h`<div className="shade" onClick=${onClose}><div className="modal" onClick=${e=>e.stopPropagation()}><h3>${title}</h3>
+ ${fields.map(x=>h`<div className="field" key=${x.k}><label>${x.l}</label>${x.t==="select"?h`<select value=${f[x.k]??""} onChange=${e=>set(x.k,e.target.value)}>${x.o.map(o=>h`<option key=${o}>${o}</option>`)}</select>`:x.t==="area"?h`<textarea value=${f[x.k]||""} onInput=${e=>set(x.k,e.target.value)}/>`:h`<input type=${x.t||"text"} value=${f[x.k]??""} placeholder=${x.p||""} onInput=${e=>set(x.k,e.target.value)}/>`}</div>`)}
+ ${children}
+ <div className="acts">${onDelete&&h`<button className="btn d" onClick=${onDelete}>Xóa</button>`}<button className="btn s" onClick=${onClose}>Đóng</button>${onSave&&h`<button className="btn" onClick=${()=>onSave(f)}>${saveText||"Lưu"}</button>`}</div></div></div>`}
+
+/* ===== Ứng dụng ===== */
+function App(){
+ const [S,setS]=useState(()=>({core:SEED(),tx:[],days:{}})),[loaded,setLoaded]=useState(false),[status,setStatus]=useState("loading"),[tick,setTick]=useState(0);
+ const [page,setPage]=useState("overview"),[month,setMonth]=useState(today().slice(0,7)),[mode,setMode]=useState("month"),[per,setPer]=useState("month");
+ const [sel,setSel]=useState(today()),[modal,setModal]=useState(null),[ask,setAsk]=useState(null),[toast,setToast]=useState(""),[burst,setBurst]=useState("");
+ const [q,setQ]=useState(""),[gq,setGq]=useState(""),[ft,setFt]=useState(""),[fc,setFc]=useState(""),[hid,setHid]=useState([]),[cmp,setCmp]=useState([addM(today().slice(0,7),-1),today().slice(0,7)]),[nt,setNt]=useState({n:"",p:"Sáng",time:""}),[cq,setCq]=useState("");
+ const inited=useRef(false),store=useRef(null),last=useRef({}),dirty=useRef(false),fired=useRef({});
+ const {core,tx,days}=S;
+ const say=m=>{setToast(m);setTimeout(()=>setToast(""),2400)};
+ const C=(k,v)=>{dirty.current=true;setS(s=>({...s,core:{...s.core,[k]:typeof v==="function"?v(s.core[k]):v}}))};
+ const T=fn=>{dirty.current=true;setS(s=>({...s,tx:fn(s.tx).sort((a,b)=>b.date.localeCompare(a.date))}))};
+ const D=(date,fn)=>{dirty.current=true;setS(s=>({...s,days:{...s.days,[date]:fn(s.days[date]||{t:[],h:{},r:{}})}}))};
+ const confirm=(msg,fn)=>setAsk({msg,fn});
+
+ /* tải + đồng bộ thời gian thực */
+ useEffect(()=>{let un=null,dead=false,to=null;
+  (async()=>{const st=await openStore();if(dead)return;store.current=st;
+   if(!st){try{const raw=localStorage.getItem(LK);if(raw)setS(JSON.parse(raw))}catch(e){}setStatus("local");setLoaded(true);return}
+   to=setTimeout(()=>{setLoaded(true);setStatus("error")},10000);
+   un=st.db.collection("data/users/"+st.id).onSnapshot(snap=>{
+    if(dirty.current||(snap.metadata&&snap.metadata.hasPendingWrites))return;
+    if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
+    const docs={};snap.docs.forEach(d=>{const j=(d.data()||{}).j;if(typeof j==="string")docs[d.id]=j});
+    const changed=Object.keys(docs).some(k=>last.current[k]!==docs[k])||Object.keys(last.current).some(k=>!(k in docs));
+    clearTimeout(to);
+    if(changed||!inited.current){inited.current=true;last.current={...docs};try{setS(compose(docs))}catch(e){setStatus("error");return}}
+    setLoaded(true);setStatus(s=>s==="saving"?s:"saved")},()=>{setStatus("error");setLoaded(true)})})();
+  return()=>{dead=true;clearTimeout(to);un&&un()}},[]);
+ /* lưu (debounce) */
+ useEffect(()=>{if(!loaded||!dirty.current)return;
+  if(!store.current){try{localStorage.setItem(LK,JSON.stringify(S))}catch(e){}}
+  if(!store.current){setStatus("local");return}
+  setStatus("saving");
+  const t=setTimeout(async()=>{const {db,id}=store.current,docs=split(S,last.current),jobs=[];
+   for(const k in docs){if(last.current[k]===docs[k]||(!(k in last.current)&&(docs[k]==="[]"||docs[k]==="{}")))continue;
+    const prev=last.current[k];last.current[k]=docs[k];
+    jobs.push(db.doc("data/users/"+id+"/"+k).set({j:docs[k]}).catch(e=>{last.current[k]=prev;throw e}))}
+   try{await Promise.all(jobs);dirty.current=false;setStatus("saved")}catch(e){console.error(e);setStatus("error")}},800);
+  return()=>clearTimeout(t)},[S,loaded,tick]);
+ /* nhắc nhở khi đang mở trang */
+ useEffect(()=>{const RM={"5 phút":5,"15 phút":15,"30 phút":30,"1 giờ":60,"1 ngày":1440};
+  const id=setInterval(()=>{const now=Date.now(),td=today();core.events.forEach(e=>{if(!e.time||!RM[e.remind]||!occurs(e,td))return;
+   const st=new Date(td+"T"+e.time).getTime(),k=e.id+td;if(now>=st-RM[e.remind]*60000&&now<st&&!fired.current[k]){fired.current[k]=1;say("⏰ "+e.name+" lúc "+e.time);
+    try{if(window.Notification&&Notification.permission==="granted")new Notification(e.name,{body:"Lúc "+e.time})}catch(x){}}})},30000);
+  return()=>clearInterval(id)},[core.events]);
+
+ function occurs(e,ds){if(ds<e.date)return false;const end=e.end||e.date;if(ds<=end)return true;const a=P(e.date),b=P(ds),dd=Math.round((b-a)/864e5);
+  if(e.rep==="Hằng ngày")return true;if(e.rep==="Hằng tuần")return dd%7===0;if(e.rep==="Hằng tháng")return a.getDate()===b.getDate();if(e.rep==="Hằng năm")return e.date.slice(5)===ds.slice(5);return false}
+ const evsOn=ds=>core.events.filter(e=>occurs(e,ds)&&!hid.includes(e.cal)&&(!cq||(e.name+(e.note||"")).toLowerCase().includes(cq.toLowerCase()))).sort((a,b)=>(a.time||"").localeCompare(b.time||""));
+ const calColor=n=>(core.cals.find(c=>c.n===n)||{c:"#71869B"}).c;
+ const catColor=n=>(core.cats.find(c=>c.n===n)||{c:"#A6A6A0"}).c;
+
+ /* phạm vi báo cáo tài chính */
+ const mset=useMemo(()=>{if(per==="month")return [month];if(per==="year")return Array.from({length:12},(_,i)=>month.slice(0,4)+"-"+pad(i+1));
+  const qs=Math.floor((Number(month.slice(5))-1)/3)*3;return [0,1,2].map(i=>month.slice(0,4)+"-"+pad(qs+i+1))},[month,per]);
+ const pTx=tx.filter(t=>mset.includes(t.date.slice(0,7)));
+ const inc=sum(pTx.filter(t=>t.type==="income"),t=>t.amount),exp=sum(pTx.filter(t=>t.type==="expense"),t=>t.amount);
+ const byCat=core.cats.map(c=>({...c,v:sum(pTx.filter(t=>t.type==="expense"&&t.category===c.n),t=>t.amount)}));
+ const other=exp-sum(byCat,c=>c.v);if(other>0)byCat.push({n:"(Danh mục đã xóa)",c:"#BBB",v:other});
+ const topCat=[...byCat].sort((a,b)=>b.v-a.v)[0];
+ const perLabel=per==="month"?fmtM(month):per==="year"?"Năm "+month.slice(0,4):"Quý "+(Math.floor((Number(month.slice(5))-1)/3)+1)+"/"+month.slice(0,4);
+ const goPer=n=>setMonth(addM(month,n*(per==="month"?1:per==="year"?12:3)));
+ const expDays={};pTx.filter(t=>t.type==="expense").forEach(t=>expDays[t.date]=(expDays[t.date]||0)+t.amount);
+ const maxDay=Object.entries(expDays).sort((a,b)=>b[1]-a[1])[0];
+ const spanDays=mset.reduce((s,m)=>{const [y,mo]=m.split("-").map(Number);const dim=new Date(y,mo,0).getDate();const td=today();return s+(m<td.slice(0,7)?dim:m===td.slice(0,7)?Number(td.slice(8)):0)},0);
+ const mTotals=(m,type)=>sum(tx.filter(t=>t.date.startsWith(m)&&t.type===type),t=>t.amount);
+ const cmpCat=(m,c)=>sum(tx.filter(t=>t.date.startsWith(m)&&t.type==="expense"&&t.category===c),t=>t.amount);
+ const pct=(a,b)=>b?((a-b)/b*100).toFixed(1)+"%":"—";
+
+ /* ngân sách / tiết kiệm */
+ const fundBal=id=>sum(core.saves.filter(s=>s.fund===id),s=>s.amount);
+ const totalSaved=sum(core.saves,s=>s.amount);
+ const used=b=>b.c?sum(tx.filter(t=>t.date.startsWith(month)&&t.type==="expense"&&t.category===b.c),t=>t.amount):0;
+
+ /* thao tác */
+ const download=async(name,data)=>{try{const b=new Blob([data],{type:name.endsWith(".csv")?"text/csv;charset=utf-8":"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);say("Đã xuất "+name)}catch(e){say("Không thể tải xuống")}};
+ const exportJSON=()=>download("still-and-bloom-"+today()+".json",JSON.stringify({app:"still-and-bloom",v:2,at:new Date().toISOString(),...S},null,1));
+ const exportCSV=()=>download("giao-dich-"+today()+".csv","\ufeffNgày,Loại,Danh mục,Số tiền,Ghi chú\n"+tx.map(t=>[t.date,t.type==="income"?"Thu":"Chi",t.category||"",t.amount,'"'+(t.note||"").replace(/"/g,'""')+'"'].join(",")).join("\n"));
+ const importJSON=f=>{if(!f)return;const r=new FileReader();r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.core||!Array.isArray(j.tx))throw 0;
+  confirm("Nhập bản sao lưu này sẽ thay thế toàn bộ dữ liệu hiện tại. Tiếp tục?",()=>{dirty.current=true;setS({core:{...SEED(),...j.core},tx:j.tx,days:j.days||{}});say("Đã nhập dữ liệu")})}catch(e){say("Tệp không hợp lệ")}};r.readAsText(f)};
+ const streak=(h,date)=>{let n=0,d=days[date]&&days[date].h&&days[date].h[h]?date:addD(date,-1);while(days[d]&&days[d].h&&days[d].h[h]){n++;d=addD(d,-1)}return n};
+ const day=days[sel]||{t:[],h:{},r:{}};
+ const gp=g=>g.ms&&g.ms.length?Math.round(g.ms.filter(m=>m.d).length/g.ms.length*100):Number(g.p||0);
+ const completeDream=(d,v)=>{C("dreams",l=>l.map(x=>x.id===d.id?{...x,done:v,doneAt:v?today():""}:x));if(v){setBurst("🌸");setTimeout(()=>setBurst(""),2400)}setModal(null)};
+
+ /* ---- các trang ---- */
+ const txRow=(t,edit)=>h`<div className="li c" key=${t.id} onClick=${()=>edit&&setModal({k:"tx",d:t})}><div className="dot" style=${{background:t.type==="income"?"var(--green)":catColor(t.category)}}/><div className="gr"><b>${t.type==="income"?"Thu nhập":t.category}</b><small>${t.date} · ${t.note||"—"}</small></div><b className=${t.type==="income"?"pos":"neg"}>${t.type==="income"?"+":"−"}${money(t.amount)}</b></div>`;
+ const upcoming=[];for(let i=0;i<30&&upcoming.length<6;i++){const d=addD(today(),i);evsOn(d).forEach(e=>upcoming.push([d,e]))}
+
+ const overview=()=>h`<div><${Head} t="Chào ngày mới ✦" s="Thời gian, tài chính và hành trình trưởng thành — trong một không gian tĩnh."/><${Ink}/>
+  <div className="g4"><${Stat} l="Thu tháng này" v=${money(mTotals(today().slice(0,7),"income"))} s=${fmtM(today().slice(0,7))}/><${Stat} l="Chi tháng này" v=${money(mTotals(today().slice(0,7),"expense"))} s="Chi tiêu thực tế"/><${Stat} l="Tổng tiết kiệm" v=${money(totalSaved)} s="Cộng dồn các quỹ"/><${Stat} l="Ước mơ đã gặt hái" v=${core.dreams.filter(d=>d.done).length+"/"+core.dreams.length} s="Dream Garden"/></div>
+  <div className="g2"><div className="card"><div className="ch"><h3>Sắp tới</h3><button className="lk" onClick=${()=>setPage("calendar")}>Lịch →</button></div>${upcoming.length?upcoming.map(([d,e])=>h`<div className="li" key=${e.id+d}><div className="dot" style=${{background:calColor(e.cal)}}/><div className="gr"><b>${e.name}</b><small>${d} ${e.time||""} · ${lunarTxt(d)}</small></div></div>`):h`<${Empty} t="Chưa có sự kiện sắp tới"/>`}</div>
+  <div className="card"><div className="ch"><h3>Hôm nay</h3><button className="lk" onClick=${()=>{setSel(today());setPage("daily")}}>Daily Checkup →</button></div>
+   ${(()=>{const dd=days[today()]||{t:[]};const n=dd.t.filter(x=>x.done).length;return h`<div><div className="bar"><i style=${{width:(dd.t.length?n/dd.t.length*100:0)+"%"}}/></div><small>${n}/${dd.t.length} công việc · ${core.habits.filter(x=>dd.h&&dd.h[x.id]).length}/${core.habits.length} thói quen</small></div>`})()}
+   ${holiday(today())&&h`<small>🇻🇳 ${holiday(today())}</small>`}</div></div>
+  <div className="card"><div className="ch"><h3>Giao dịch gần đây</h3><button className="lk" onClick=${()=>setPage("finance")}>Xem tất cả →</button></div>${tx.length?tx.slice(0,5).map(t=>txRow(t,false)):h`<${Empty} t="Hãy ghi nhận giao dịch đầu tiên"/>`}</div></div>`;
+
+ const finance=()=>{const list=tx.filter(t=>mset.includes(t.date.slice(0,7))&&(!ft||t.type===ft)&&(!fc||t.category===fc)&&(!q||((t.note||"")+t.category).toLowerCase().includes(q.toLowerCase())));
+  let acc=0;const grad=byCat.filter(c=>c.v>0).map(c=>{const a=acc;acc+=c.v/Math.max(exp,1)*100;return c.c+" "+a+"% "+acc+"%"}).join(",");
+  const m6=Array.from({length:6},(_,i)=>addM(month,i-5)),mx=Math.max(1,...m6.map(m=>Math.max(mTotals(m,"income"),mTotals(m,"expense"))));
+  return h`<div><${Head} t="Quản lý tài chính" s="Mỗi khoản chi đều có mục đích."/>
+  <div className="tb"><div className="row"><${MonthNav} m=${month} go=${goPer} label=${perLabel}/><select value=${per} onChange=${e=>setPer(e.target.value)}><option value="month">Tháng</option><option value="quarter">Quý</option><option value="year">Năm</option></select></div><button className="btn" onClick=${()=>setModal({k:"tx",d:{date:today(),type:"expense"}})}>＋ Thêm giao dịch</button></div>
+  <div className="g4"><${Stat} l="Thu nhập" v=${money(inc)} s=${perLabel}/><${Stat} l="Chi tiêu" v=${money(exp)} s=${inc?"Bằng "+(exp/inc*100).toFixed(0)+"% thu nhập":"Chưa có thu nhập"}/><${Stat} l="Còn lại" v=${money(inc-exp)} s="Thu − chi"/><${Stat} l="Chi nhiều nhất" v=${topCat&&topCat.v>0?topCat.n:"—"} s=${topCat&&topCat.v>0?money(topCat.v):""}/></div>
+  <div className="g2"><div className="card"><h3>Cơ cấu chi tiêu</h3>${exp>0?h`<div className="donut" style=${{background:"conic-gradient("+grad+")"}}><div>${money(exp)}</div></div>`:h`<${Empty} t="Chưa có chi tiêu"/>`}${byCat.filter(c=>c.v>0).map(c=>h`<div className="li" key=${c.n}><div className="dot" style=${{background:c.c}}/><div className="gr">${c.n}</div><b>${money(c.v)}</b><small style=${{margin:0}}>${(c.v/exp*100).toFixed(0)}%</small></div>`)}</div>
+  <div className="card"><h3>Tổng kết ${perLabel}</h3><table><tbody><tr><td>Số giao dịch</td><td>${pTx.length}</td></tr><tr><td>Chi trung bình / ngày</td><td>${spanDays?money(exp/spanDays):"—"}</td></tr><tr><td>Ngày chi nhiều nhất</td><td>${maxDay?maxDay[0]+" · "+money(maxDay[1]):"—"}</td></tr></tbody></table>
+   <h3 style=${{marginTop:18}}>Thu chi 6 tháng</h3><div className="cols">${m6.map(m=>h`<div key=${m}><span><i style=${{height:mTotals(m,"income")/mx*100+"%",background:"var(--green)"}}/><i style=${{height:mTotals(m,"expense")/mx*100+"%",background:"var(--red)"}}/></span>${m.slice(5)}/${m.slice(2,4)}</div>`)}</div><small>Xanh: thu · Đỏ: chi</small></div></div>
+  <div className="card"><h3>So sánh hai tháng</h3><div className="row" style=${{marginBottom:10}}><input type="month" value=${cmp[0]} onInput=${e=>e.target.value&&setCmp([e.target.value,cmp[1]])}/><span>so với</span><input type="month" value=${cmp[1]} onInput=${e=>e.target.value&&setCmp([cmp[0],e.target.value])}/></div>
+   <div style=${{overflowX:"auto"}}><table><thead><tr><th></th><th>${cmp[0]}</th><th>${cmp[1]}</th><th>Thay đổi</th></tr></thead><tbody>
+   <tr><td>Thu nhập</td><td>${money(mTotals(cmp[0],"income"))}</td><td>${money(mTotals(cmp[1],"income"))}</td><td>${pct(mTotals(cmp[1],"income"),mTotals(cmp[0],"income"))}</td></tr>
+   <tr><td><b>Chi tiêu</b></td><td>${money(mTotals(cmp[0],"expense"))}</td><td>${money(mTotals(cmp[1],"expense"))}</td><td>${pct(mTotals(cmp[1],"expense"),mTotals(cmp[0],"expense"))}</td></tr>
+   ${core.cats.map(c=>h`<tr key=${c.n}><td>${c.n}</td><td>${money(cmpCat(cmp[0],c.n))}</td><td>${money(cmpCat(cmp[1],c.n))}</td><td>${pct(cmpCat(cmp[1],c.n),cmpCat(cmp[0],c.n))}</td></tr>`)}</tbody></table></div></div>
+  <div className="card"><div className="ch"><h3>Nhật ký giao dịch</h3><div className="row"><input placeholder="Tìm..." value=${q} onInput=${e=>setQ(e.target.value)} style=${{width:110}}/><select value=${ft} onChange=${e=>setFt(e.target.value)}><option value="">Tất cả</option><option value="income">Thu</option><option value="expense">Chi</option></select><select value=${fc} onChange=${e=>setFc(e.target.value)}><option value="">Mọi danh mục</option>${core.cats.map(c=>h`<option key=${c.n}>${c.n}</option>`)}</select></div></div>
+   ${list.length?list.map(t=>txRow(t,true)):h`<${Empty} t="Không có giao dịch phù hợp"/>`}</div></div>`};
+
+ const savings=()=>{const planned=sum(core.budget,b=>b.p);return h`<div><${Head} t="Ngân sách & Tiết kiệm" s="Tích lũy có kế hoạch. Tiền tiết kiệm không được tính thành thu nhập."/>
+  <div className="tb"><${MonthNav} m=${month} go=${n=>setMonth(addM(month,n))}/><div className="row"><button className="btn s" onClick=${()=>setModal({k:"xfer",d:{date:today()}})}>⇄ Chuyển quỹ</button><button className="btn" onClick=${()=>setModal({k:"save",d:{date:today()}})}>＋ Ghi tiết kiệm</button></div></div>
+  <div className="g4"><${Stat} l="Ngân sách dự kiến" v=${money(planned)} s="Tổng các hạng mục"/><${Stat} l="Chi thực tế" v=${money(sum(core.budget,used))} s="Các hạng mục đã gắn danh mục"/><${Stat} l="Tiết kiệm tháng này" v=${money(sum(core.saves.filter(s=>s.date.startsWith(month)),s=>s.amount))} s=${fmtM(month)}/><${Stat} l="Tổng tài sản tích lũy" v=${money(totalSaved)} s="Mọi quỹ"/></div>
+  <div className="card"><div className="ch"><h3>Phân bổ ngân sách</h3><button className="lk" onClick=${()=>setModal({k:"bud",d:{p:0}})}>＋ Hạng mục</button></div>
+   ${core.budget.map(b=>{const u=used(b),r=b.p?u/b.p:0;return h`<div className="li c" key=${b.id} onClick=${()=>setModal({k:"bud",d:b})}><div className="gr"><b>${b.n}</b><small>${b.c?"Theo dõi: "+b.c:"Không gắn danh mục"}</small><div className="bar" style=${{marginTop:6}}><i style=${{width:Math.min(r*100,100)+"%",background:r>1?"var(--red)":r>.8?"var(--gold)":"var(--green)"}}/></div></div><div style=${{textAlign:"right"}}><b>${money(b.p)}</b>${b.c&&h`<small className=${r>1?"bad":r>.8?"warn":""}>${r>1?"Vượt "+money(u-b.p):r>.8?"Gần vượt · còn "+money(b.p-u):"Đã dùng "+money(u)}</small>`}</div></div>`})}</div>
+  <div className="card"><div className="ch"><h3>Các quỹ</h3><button className="lk" onClick=${()=>setModal({k:"fund",d:{target:0}})}>＋ Quỹ mới</button></div>
+   ${core.funds.map(f=>{const b=fundBal(f.id),r=f.target?b/f.target:0;return h`<div className="li c" key=${f.id} onClick=${()=>setModal({k:"fund",d:f})}><svg width="30" height="38" viewBox="0 0 30 38" aria-hidden="true"><rect x="6" y="2" width="18" height="5" rx="2" fill="#B8A07A"/><rect x="3" y="7" width="24" height="29" rx="7" fill="none" stroke="#82877F" strokeWidth="1.3"/><rect x="4.5" y=${36-Math.round(27*Math.min(r,1))} width="21" height=${Math.round(27*Math.min(r,1))} rx="5" fill="#8A9F8B" opacity=".75"/></svg><div className="gr"><b>${f.n}</b><small>${f.target?"Mục tiêu "+money(f.target)+(f.due?" · hạn "+f.due:""):"Chưa đặt mục tiêu"}</small>${f.target>0&&h`<div className="bar" style=${{marginTop:6}}><i style=${{width:Math.min(r*100,100)+"%"}}/></div>`}</div><div style=${{textAlign:"right"}}><b>${money(b)}</b>${f.target>0&&h`<small>${(r*100).toFixed(0)}%</small>`}</div></div>`})}</div>
+  <div className="g2"><div className="card"><h3>Tích lũy qua các tháng</h3>${(()=>{const ms=Array.from({length:12},(_,i)=>addM(month,i-11)),cum=ms.map(m=>sum(core.saves.filter(s=>s.date.slice(0,7)<=m),s=>s.amount)),mx=Math.max(1,...cum);return h`<div className="cols">${ms.map((m,i)=>h`<div key=${m}><span><i style=${{height:Math.max(cum[i],0)/mx*100+"%",background:"var(--gold)",width:"70%"}}/></span>${m.slice(5)}</div>`)}</div>`})()}</div>
+  <div className="card"><h3>Lịch sử tiết kiệm</h3>${core.saves.length?[...core.saves].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,30).map(s=>h`<div className="li c" key=${s.id} onClick=${()=>setModal({k:"save",d:{...s,fundName:(core.funds.find(f=>f.id===s.fund)||{}).n}})}><div className="gr"><b>${(core.funds.find(f=>f.id===s.fund)||{n:"(quỹ đã xóa)"}).n}</b><small>${s.date} · ${s.note||"—"}</small></div><b className=${s.amount<0?"neg":"pos"}>${s.amount>0?"+":""}${money(s.amount)}</b></div>`):h`<${Empty} t="Chưa có khoản tiết kiệm nào"/>`}</div></div></div>`};
+
+ const dreams=()=>{const act=core.dreams.filter(d=>!d.done),spots=[[50,12],[30,24],[70,22],[18,38],[42,36],[60,40],[82,36],[28,52],[52,54],[74,54],[12,56],[90,52]];
+  return h`<div><${Head} t="Dream Garden" s="Mỗi quả cầu là một ước mơ. Mỗi mùa hoa là một hành trình."/>
+  <div className="g3"><${Stat} l="Ước mơ" v=${core.dreams.length} s="Tổng số"/><${Stat} l="Đang nuôi dưỡng" v=${act.length} s="Trên cây"/><${Stat} l="Đã gặt hái" v=${core.dreams.length-act.length} s="Harvest"/></div>
+  <div className="card"><div className="tree"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stopColor="#8C6F5E"/><stop offset="1" stopColor="#C3A58E"/></linearGradient></defs>
+   <path d="M47 100 C48 80 47 66 49 52 C50 40 49 30 50 22 L53 22 C53 32 54 42 54 54 C55 68 54 84 56 100Z" fill="url(#tg)"/><path d="M49 60 C38 52 28 46 16 40M53 56 C64 50 76 46 86 38M49 44 C40 38 34 32 28 26M53 40 C62 34 68 30 74 24" stroke="#A98C79" strokeWidth="1.3" fill="none" strokeLinecap="round"/>
+   ${[[50,14,17],[28,28,13],[74,26,13],[15,42,11],[86,40,11],[40,40,12],[62,42,12]].map(([x,y,r],i)=>h`<circle key=${i} cx=${x} cy=${y} r=${r} fill="#E3BDB8" opacity=".55"/>`)}<g opacity=".92"><path d="M10 100 L13 93 H29 L32 100Z" fill="#B9775F"/><path d="M21 93 C20 87 22 83 19 79" stroke="#6B5A4A" strokeWidth="1.2" fill="none" strokeLinecap="round"/><ellipse cx="18" cy="78" rx="7" ry="3.2" fill="#8A9F8B"/><ellipse cx="24" cy="75" rx="5.5" ry="2.8" fill="#7E947F"/><path d="M70 100 L73 94 H89 L92 100Z" fill="#7F95A3"/><path d="M80 94 C81 88 79 85 82 81" stroke="#6B5A4A" strokeWidth="1.2" fill="none" strokeLinecap="round"/><ellipse cx="82" cy="80" rx="7" ry="3" fill="#8A9F8B"/><ellipse cx="76" cy="83" rx="5" ry="2.6" fill="#7E947F"/></g></svg>
+   ${Array.from({length:12},(_,i)=>h`<span key=${i} className="petal" style=${{left:(i*8+4)+"%",animationDuration:(7+i%5*2)+"s",animationDelay:(-i*1.3)+"s"}}/>`)}
+   ${act.slice(0,12).map((d,i)=>h`<button key=${d.id} className="orb" title=${d.name} onClick=${()=>setModal({k:"dream",d})} style=${{left:spots[i][0]+"%",top:spots[i][1]+"%",background:"radial-gradient(circle at 35% 30%,#fff9,"+(d.color||"#E8B9BD")+")",animationDelay:-i*0.7+"s"}}>${d.emoji||"🌸"}<small>${d.name}</small></button>`)}</div>
+   ${!act.length&&h`<${Empty} t="Cây đang chờ ước mơ đầu tiên"/>`}${act.length>12&&h`<small className="center">Hiển thị 12/${act.length} quả cầu. Danh sách đầy đủ ở dưới.</small>`}
+   <div className="row" style=${{justifyContent:"center",marginTop:12}}><button className="btn" onClick=${()=>setModal({k:"dream",d:{emoji:"🌸",prio:"Trung bình",p:0}})}>＋ Gieo ước mơ</button></div></div>
+  ${act.length>12&&h`<div className="card"><h3>Tất cả ước mơ đang nuôi dưỡng</h3>${act.map(d=>h`<div className="li c" key=${d.id} onClick=${()=>setModal({k:"dream",d})}><span>${d.emoji}</span><div className="gr"><b>${d.name}</b><small>${d.due||"Không thời hạn"} · ${d.p||0}%</small></div></div>`)}</div>`}
+  <div className="card"><h3>Harvest — vườn thành tựu</h3>${core.dreams.some(d=>d.done)?h`<div className="harvest">${core.dreams.filter(d=>d.done).map(d=>h`<div key=${d.id}><div style=${{fontSize:26}}>${d.emoji}</div><b>${d.name}</b><small>Hoàn thành ${d.doneAt||""}</small><button className="lk" onClick=${()=>completeDream(d,false)}>Khôi phục</button></div>`)}</div>`:h`<${Empty} t="Những thành tựu sẽ nở ở đây"/>`}</div></div>`};
+
+ const calendar=()=>{const [y,m]=month.split("-").map(Number),start=(new Date(y,m-1,1).getDay()+6)%7,cnt=new Date(y,m,0).getDate();
+  const cells=[...Array(start).fill(null),...Array.from({length:cnt},(_,i)=>month+"-"+pad(i+1))];
+  const evRow=(e,d)=>h`<div className="li c" key=${e.id+d} onClick=${()=>setModal({k:"ev",d:e})}><div className="dot" style=${{background:calColor(e.cal)}}/><div className="gr"><b>${e.name}</b><small>${e.time?e.time+(e.etime?"–"+e.etime:""):"Cả ngày"} · ${e.cal}${e.rep&&e.rep!=="Không"?" · "+e.rep:""}${e.note?" · "+e.note:""}</small></div></div>`;
+  const dayBlock=d=>h`<div key=${d} style=${{marginBottom:12}}><b>${P(d).toLocaleDateString("vi-VN",{weekday:"long",day:"numeric",month:"numeric"})}</b> <small style=${{display:"inline"}}>${lunarTxt(d)} ${holiday(d)?"· "+holiday(d):""}</small>${evsOn(d).length?evsOn(d).map(e=>evRow(e,d)):h`<small>Không có lịch</small>`}</div>`;
+  const wk=(()=>{const d=P(sel),off=(d.getDay()+6)%7;return Array.from({length:7},(_,i)=>addD(sel,i-off))})();
+  const ag=[];for(let i=0;i<60;i++){const d=addD(today(),i);if(evsOn(d).length)ag.push(d)}
+  return h`<div><${Head} t="Lịch & Kế hoạch" s="Lịch dương kèm lịch âm Việt Nam, ngày lễ và sự kiện của riêng em."/>
+  <div className="tb"><div className="row"><${MonthNav} m=${month} go=${n=>setMonth(addM(month,n))}/><select value=${mode} onChange=${e=>setMode(e.target.value)}><option value="month">Tháng</option><option value="week">Tuần</option><option value="day">Ngày</option><option value="agenda">Agenda</option></select><input placeholder="Tìm sự kiện..." value=${cq} onInput=${e=>setCq(e.target.value)} style=${{width:130}}/></div><button className="btn" onClick=${()=>setModal({k:"ev",d:{date:sel}})}>＋ Sự kiện</button></div>
+  <div className="row" style=${{marginBottom:12}}>${core.cals.map(c=>h`<button key=${c.n} className="btn s" style=${{opacity:hid.includes(c.n)?.4:1,borderLeft:"4px solid "+c.c}} onClick=${()=>setHid(hid.includes(c.n)?hid.filter(x=>x!==c.n):[...hid,c.n])}>${c.n}</button>`)}</div>
+  <div className="card">${mode==="month"?h`<div className="cal">${WD.map(w=>h`<div className="wd" key=${w}>${w}</div>`)}${cells.map((d,i)=>{if(!d)return h`<div key=${"x"+i}/>`;const l=lunar(d),ho=holiday(d);return h`<button key=${d} className=${"cd"+(d===sel?" sel":"")+(d===today()?" td":"")} onClick=${()=>setSel(d)} onDoubleClick=${()=>setModal({k:"ev",d:{date:d}})}><b>${Number(d.slice(8))}</b><em>${l.d===1?l.d+"/"+l.m+(l.leap?"n":""):l.d}</em>${ho&&h`<u className="hol">${ho}</u>`}${evsOn(d).slice(0,2).map(e=>h`<u key=${e.id} style=${{background:calColor(e.cal)}}>${e.name}</u>`)}</button>`})}</div>`
+   :mode==="week"?wk.map(dayBlock):mode==="day"?h`<div><div className="row" style=${{marginBottom:8}}><button className="btn s" onClick=${()=>setSel(addD(sel,-1))}>‹</button><button className="btn s" onClick=${()=>setSel(today())}>Hôm nay</button><button className="btn s" onClick=${()=>setSel(addD(sel,1))}>›</button></div>${dayBlock(sel)}</div>`
+   :(ag.length?ag.map(dayBlock):h`<${Empty} t="Không có sự kiện trong 60 ngày tới"/>`)}</div>
+  ${mode==="month"&&h`<div className="card"><div className="ch"><h3>${sel}</h3><small style=${{margin:0}}>${lunarTxt(sel)}${holiday(sel)?" · "+holiday(sel):""}</small></div>${evsOn(sel).length?evsOn(sel).map(e=>evRow(e,sel)):h`<${Empty} t="Ngày này chưa có lịch"/>`}</div>`}
+  <small>Lịch âm tính bằng thuật toán thiên văn (múi giờ UTC+7). Nhấp đúp vào một ngày để thêm sự kiện nhanh.</small></div>`};
+
+ const daily=()=>{const periods=["Sáng","Chiều","Tối"],R=day.r||{};
+  const journal=Object.entries(days).filter(([d,v])=>v.r&&(v.r.good||v.r.bad||v.r.imp||v.r.note)).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,8);
+  return h`<div><${Head} t="Daily Checkup" s="Một ngày ý nghĩa bắt đầu từ những việc nhỏ được hoàn thành."/>
+  <div className="tb"><div className="row"><button className="btn s" onClick=${()=>setSel(addD(sel,-1))}>‹</button><input type="date" value=${sel} onInput=${e=>e.target.value&&setSel(e.target.value)}/><button className="btn s" onClick=${()=>setSel(addD(sel,1))}>›</button><button className="btn s" onClick=${()=>setSel(today())}>Hôm nay</button></div><small style=${{margin:0}}>${lunarTxt(sel)} ${holiday(sel)}</small></div>
+  <div className="g2"><div className="card"><div className="ch"><h3>Kế hoạch ngày</h3><small style=${{margin:0}}>${day.t.filter(x=>x.done).length}/${day.t.length}</small></div>
+   ${evsOn(sel).length>0&&h`<div style=${{marginBottom:10}}>${evsOn(sel).map(e=>h`<small key=${e.id}>📅 ${e.time||""} ${e.name} (từ Lịch)</small>`)}</div>`}
+   ${periods.map(p=>h`<div key=${p}><small style=${{letterSpacing:2,textTransform:"uppercase"}}>${p}</small>${day.t.map((t,i)=>t.p===p&&h`<div className="chk" key=${i}><input type="checkbox" checked=${t.done} onChange=${e=>D(sel,d=>({...d,t:d.t.map((x,j)=>j===i?{...x,done:e.target.checked}:x)}))}/><span className=${"gr"+(t.done?" done":"")}>${t.time?t.time+" · ":""}${t.n}</span><button className="lk" onClick=${()=>D(sel,d=>({...d,t:d.t.filter((_,j)=>j!==i)}))}>×</button></div>`)}</div>`)}
+   <div className="row" style=${{marginTop:12}}><input placeholder="Thêm công việc..." value=${nt.n} onInput=${e=>setNt({...nt,n:e.target.value})} onKeyDown=${e=>{if(e.key==="Enter"&&nt.n.trim()){D(sel,d=>({...d,t:[...d.t,{n:nt.n.trim(),p:nt.p,time:nt.time,done:false}]}));setNt({...nt,n:""})}}} style=${{flex:1,minWidth:120}}/><select value=${nt.p} onChange=${e=>setNt({...nt,p:e.target.value})}>${periods.map(p=>h`<option key=${p}>${p}</option>`)}</select><input type="time" value=${nt.time} onInput=${e=>setNt({...nt,time:e.target.value})}/><button className="btn" onClick=${()=>{if(nt.n.trim()){D(sel,d=>({...d,t:[...d.t,{n:nt.n.trim(),p:nt.p,time:nt.time,done:false}]}));setNt({...nt,n:""})}}}>＋</button></div></div>
+  <div className="card"><div className="ch"><h3>Thói quen</h3><button className="lk" onClick=${()=>setModal({k:"habit",d:{}})}>＋ Thêm</button></div>
+   ${core.habits.map(x=>h`<div className="chk" key=${x.id}><input type="checkbox" checked=${!!(day.h&&day.h[x.id])} onChange=${e=>D(sel,d=>({...d,h:{...d.h,[x.id]:e.target.checked}}))}/><div className="gr"><span>${x.n}</span><div className="hm" style=${{marginTop:5}}>${Array.from({length:14},(_,i)=>{const dd=addD(sel,i-13);return h`<i key=${i} className=${days[dd]&&days[dd].h&&days[dd].h[x.id]?"y":""} title=${dd}/>`})}</div></div><small style=${{margin:0}}>🔥 ${streak(x.id,sel)} ngày</small><button className="lk" onClick=${()=>confirm("Xóa thói quen “"+x.n+"”?",()=>C("habits",l=>l.filter(y=>y.id!==x.id)))}>×</button></div>`)}</div></div>
+  <div className="card"><h3>Đánh giá cuối ngày</h3><div className="g2">${[["good","Điều làm tốt"],["bad","Điều chưa tốt"],["imp","Cần cải thiện"],["note","Ghi chú cá nhân"]].map(([k,l])=>h`<div className="field" key=${k}><label>${l}</label><textarea value=${R[k]||""} onInput=${e=>D(sel,d=>({...d,r:{...d.r,[k]:e.target.value}}))}/></div>`)}</div>
+   <div className="field"><label>Tâm trạng</label><select value=${R.mood||""} onChange=${e=>D(sel,d=>({...d,r:{...d.r,mood:e.target.value}}))}><option value="">—</option>${["😊 Rất tốt","🙂 Ổn","😐 Bình thường","😔 Chưa tốt","😣 Khó khăn"].map(o=>h`<option key=${o}>${o}</option>`)}</select></div></div>
+  <div className="card"><h3>Nhật ký những ngày trước</h3>${journal.length?journal.map(([d,v])=>h`<div className="li c" key=${d} onClick=${()=>setSel(d)}><div className="gr"><b>${d} ${v.r.mood||""}</b><small>${(v.r.good||v.r.note||v.r.imp||v.r.bad||"").slice(0,110)}</small></div></div>`):h`<${Empty} t="Chưa có nhật ký"/>`}</div></div>`};
+
+ const goals=()=>{const yr=String(new Date().getFullYear()),gs=core.goals,fin=gs.filter(g=>gp(g)>=100||g.status==="Hoàn thành");
+  return h`<div><${Head} t="Mục tiêu năm ${yr}" s="Một năm được kiến tạo bởi những mục tiêu rõ ràng và hành động bền bỉ."/>
+  <div className="g4"><${Stat} l="Năm" v=${yr} s=${"Âm lịch: "+lunar(today()).y}/><${Stat} l="Mục tiêu" v=${gs.length} s="Đã đặt"/><${Stat} l="Hoàn thành" v=${fin.length} s=${"Trên "+gs.length}/><${Stat} l="Tiến độ trung bình" v=${gs.length?Math.round(sum(gs,gp)/gs.length)+"%":"—"} s="Toàn bộ mục tiêu"/></div>
+  ${gs.length>0&&h`<div className="g4">${gs.slice(0,8).map(g=>h`<div className="card" key=${"v"+g.id} style=${{textAlign:"center",background:"linear-gradient(180deg,var(--paper),var(--soft))"}}><svg width="64" height="64" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" strokeWidth="2.5"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--green)" strokeWidth="2.5" strokeLinecap="round" strokeDasharray=${gp(g)*0.942+" 100"} transform="rotate(-90 18 18)"/></svg><div><b>${g.name}</b></div><small>${g.area} · ${gp(g)}%</small></div>`)}</div>`}
+  <div className="card"><div className="ch"><h3>Danh sách mục tiêu</h3><button className="btn" onClick=${()=>setModal({k:"goal",d:{p:0}})}>＋ Mục tiêu</button></div>
+   ${gs.length?gs.map(g=>{const f=core.funds.find(x=>x.id===g.fund);return h`<div className="li" key=${g.id} style=${{alignItems:"flex-start"}}><div className="gr"><b>${g.name}</b><small>${g.area} · ${g.prio||"Trung bình"} · ${g.status||"Đang thực hiện"}${g.due?" · hạn "+g.due:""}</small><div className="bar" style=${{margin:"8px 0"}}><i style=${{width:gp(g)+"%"}}/></div>
+   ${f&&h`<small>💰 Quỹ “${f.n}”: ${money(fundBal(f.id))}${f.target?" / "+money(f.target):""}</small>`}
+   ${(g.ms||[]).map((m,i)=>h`<div className="chk" key=${i}><input type="checkbox" checked=${m.d} onChange=${e=>C("goals",l=>l.map(x=>x.id===g.id?{...x,ms:x.ms.map((y,j)=>j===i?{...y,d:e.target.checked}:y)}:x))}/><span className=${m.d?"done":""}>${m.t}</span></div>`)}
+   <div className="row"><input placeholder="Thêm bước nhỏ..." id=${"ms"+g.id} style=${{flex:1}} onKeyDown=${e=>{if(e.key==="Enter"&&e.target.value.trim()){const t=e.target.value.trim();e.target.value="";C("goals",l=>l.map(x=>x.id===g.id?{...x,ms:[...(x.ms||[]),{t,d:false}]}:x))}}}/></div></div>
+   <div style=${{textAlign:"right"}}><b>${gp(g)}%</b><br/><button className="lk" onClick=${()=>setModal({k:"goal",d:g})}>Sửa</button></div></div>`}):h`<${Empty} t="Hãy đặt mục tiêu đầu tiên cho năm nay"/>`}</div></div>`};
+
+ const data=()=>h`<div><${Head} t="Dữ liệu & Đồng bộ" s="Sao lưu, nhập, xuất và quản lý danh mục."/>
+  <div className="card"><h3>Trạng thái lưu trữ</h3><p>${status==="local"?"⚠️ Chưa kết nối lưu trữ đám mây: dữ liệu chỉ được lưu trong trình duyệt của thiết bị này (bộ nhớ cục bộ, có thể mất khi xóa dữ liệu trình duyệt) và KHÔNG đồng bộ sang thiết bị khác. Hãy đăng nhập để dữ liệu được lưu lên máy chủ.":status==="error"?"❌ Có lỗi khi kết nối hoặc ghi dữ liệu. Thay đổi mới nhất có thể chưa được lưu.":"✅ Dữ liệu được lưu trong cơ sở dữ liệu Supabase của tài khoản em (mỗi người chỉ đọc được dữ liệu của mình nhờ Row Level Security), đồng bộ thời gian thực giữa các thiết bị cùng tài khoản."}</p>
+   <small>Đồng bộ nhiều thiết bị: mở cùng địa chỉ website này trên thiết bị khác, đăng nhập cùng tài khoản. Dữ liệu được chia nhỏ theo tháng để dùng được nhiều năm. Nên xuất JSON định kỳ để sao lưu.</small></div>
+  <div className="g2"><div className="card"><h3>Sao lưu</h3><div className="row"><button className="btn" onClick=${exportJSON}>Xuất JSON</button><button className="btn s" onClick=${exportCSV}>Xuất giao dịch CSV</button><label className="btn s">Nhập JSON<input type="file" accept="application/json,.json" style=${{display:"none"}} onChange=${e=>{importJSON(e.target.files[0]);e.target.value=""}}/></label></div></div>
+  <div className="card"><h3>Thông báo</h3><div className="row"><button className="btn s" onClick=${()=>{try{Notification.requestPermission().then(r=>say(r==="granted"?"Đã bật thông báo":"Chưa được cấp quyền"))}catch(e){say("Trình duyệt không hỗ trợ")}}}>Bật thông báo trình duyệt</button></div><small>Nhắc nhở chỉ hoạt động khi trang đang mở (trang web không thể chạy nền khi đã đóng).</small></div></div>
+  <div className="card"><div className="ch"><h3>Danh mục chi tiêu</h3><button className="lk" onClick=${()=>setModal({k:"cat",d:{c:"#8298AE"}})}>＋ Danh mục</button></div>${core.cats.map(c=>h`<div className="li c" key=${c.n} onClick=${()=>setModal({k:"cat",d:{...c,old:c.n}})}><div className="dot" style=${{background:c.c}}/><div className="gr">${c.n}</div></div>`)}</div>
+  <div className="card"><h3>Vùng nguy hiểm</h3><button className="btn d" onClick=${()=>confirm("Xóa TOÀN BỘ dữ liệu (giao dịch, ngân sách, ước mơ, lịch, nhật ký, mục tiêu)? Không thể hoàn tác — hãy xuất JSON trước.",()=>{dirty.current=true;setS({core:SEED(),tx:[],days:{}});say("Đã xóa dữ liệu")})}>Xóa toàn bộ dữ liệu</button></div></div>`;
+
+ const search=()=>{const k=gq.trim().toLowerCase(),has=s=>String(s||"").toLowerCase().includes(k);
+  const r={tx:k?tx.filter(t=>has(t.note)||has(t.category)||has(t.amount)).slice(0,15):[],ev:k?core.events.filter(e=>has(e.name)||has(e.note)).slice(0,15):[],dr:k?core.dreams.filter(d=>has(d.name)||has(d.note)):[],go:k?core.goals.filter(g=>has(g.name)||has(g.note)):[],jn:k?Object.entries(days).filter(([d,v])=>(v.r&&Object.values(v.r).some(x=>has(x)))||(v.t||[]).some(x=>has(x.n))).sort((a,b)=>b[0].localeCompare(a[0])).slice(0,15):[]};
+  const grp=(t,a,f)=>a.length>0&&h`<div className="card"><h3>${t} (${a.length})</h3>${a.map(f)}</div>`;
+  return h`<div><${Head} t="Tìm kiếm" s="Tìm trong giao dịch, sự kiện, ước mơ, mục tiêu và nhật ký."/><input placeholder="Nhập từ khóa..." value=${gq} onInput=${e=>setGq(e.target.value)} style=${{width:"100%",marginBottom:14}}/>
+  ${!k?h`<${Empty} t="Nhập từ khóa để bắt đầu"/>`:Object.values(r).every(a=>!a.length)?h`<${Empty} t="Không tìm thấy kết quả"/>`:h`<div>
+   ${grp("Giao dịch",r.tx,t=>txRow(t,true))}
+   ${grp("Sự kiện",r.ev,e=>h`<div className="li c" key=${e.id} onClick=${()=>setModal({k:"ev",d:e})}><div className="dot" style=${{background:calColor(e.cal)}}/><div className="gr"><b>${e.name}</b><small>${e.date} ${e.time||""} · ${e.cal}</small></div></div>`)}
+   ${grp("Ước mơ",r.dr,d=>h`<div className="li c" key=${d.id} onClick=${()=>setModal({k:"dream",d})}><span>${d.emoji}</span><div className="gr"><b>${d.name}</b><small>${d.done?"Đã gặt hái":"Đang nuôi dưỡng"}</small></div></div>`)}
+   ${grp("Mục tiêu",r.go,g=>h`<div className="li c" key=${g.id} onClick=${()=>setModal({k:"goal",d:g})}><div className="gr"><b>${g.name}</b><small>${g.area} · ${gp(g)}%</small></div></div>`)}
+   ${grp("Nhật ký & công việc",r.jn,([d,v])=>h`<div className="li c" key=${d} onClick=${()=>{setSel(d);setPage("daily")}}><div className="gr"><b>${d} ${(v.r&&v.r.mood)||""}</b><small>${((v.r&&(v.r.good||v.r.note||v.r.imp||v.r.bad))||(v.t&&v.t[0]&&v.t[0].n)||"").slice(0,100)}</small></div></div>`)}</div>`}</div>`};
+ const pages={overview,finance,savings,dreams,calendar,daily,goals,search,data};
+ const nav=[["overview","⌂","Tổng quan"],["finance","◈","Chi tiêu"],["savings","▤","Ngân sách"],["dreams","✿","Dream Garden"],["calendar","▦","Lịch"],["daily","☑","Hằng ngày"],["goals","◎","Mục tiêu"],["search","⌕","Tìm kiếm"],["data","⚙","Dữ liệu"]];
+ const SL={loading:["Đang tải…",""],saving:["Đang lưu…","warn"],saved:["Đã lưu · đồng bộ","ok"],error:["Lỗi lưu — nhấn để thử lại","bad"],local:["Chỉ lưu trên thiết bị này","warn"]}[status];
+
+ /* ---- modal theo loại ---- */
+ const M=modal&&modal.d,close=()=>setModal(null),isNew=!(M&&M.id);
+ const catN=core.cats.map(c=>c.n),calN=core.cals.map(c=>c.n);
+ const renderModal=()=>{if(!modal)return null;const k=modal.k;
+  if(k==="tx")return h`<${Modal} title=${isNew?"Giao dịch mới":"Sửa giao dịch"} init=${{...M,amount:M.amount||"",type:M.type==="income"?"Thu nhập":"Chi tiêu"}} fields=${[{k:"type",l:"Loại",t:"select",o:["Chi tiêu","Thu nhập"]},{k:"amount",l:"Số tiền (VNĐ)",t:"number",p:"50000"},{k:"category",l:"Danh mục (cho khoản chi)",t:"select",o:catN},{k:"date",l:"Ngày",t:"date"},{k:"note",l:"Ghi chú"}]} onClose=${close}
+   onDelete=${!isNew&&(()=>confirm("Xóa giao dịch này?",()=>{T(l=>l.filter(x=>x.id!==M.id));close()}))}
+   onSave=${f=>{const a=Number(f.amount);if(!(a>0)||!f.date)return say("Nhập số tiền và ngày hợp lệ");const t={id:M.id||uid(),date:f.date,type:f.type==="Thu nhập"?"income":"expense",amount:a,category:f.type==="Thu nhập"?"":f.category,note:f.note||""};T(l=>isNew?[t,...l]:l.map(x=>x.id===t.id?t:x));close();say("Đã lưu giao dịch")}}/>`;
+  if(k==="bud")return h`<${Modal} title="Hạng mục ngân sách" init=${{...M,cname:M.c||"(Không gắn)"}} fields=${[{k:"n",l:"Tên"},{k:"p",l:"Số tiền dự kiến",t:"number"},{k:"cname",l:"Theo dõi chi tiêu theo danh mục",t:"select",o:["(Không gắn)",...catN]}]} onClose=${close}
+   onDelete=${!isNew&&(()=>confirm("Xóa hạng mục?",()=>{C("budget",l=>l.filter(x=>x.id!==M.id));close()}))} onSave=${f=>{if(!f.n)return;const b={id:M.id||uid(),n:f.n,p:Number(f.p)||0,c:f.cname==="(Không gắn)"?"":f.cname};C("budget",l=>isNew?[...l,b]:l.map(x=>x.id===b.id?b:x));close()}}/>`;
+  if(k==="fund")return h`<${Modal} title="Quỹ tiết kiệm" init=${M} fields=${[{k:"n",l:"Tên quỹ"},{k:"target",l:"Mục tiêu (VNĐ)",t:"number"},{k:"due",l:"Thời hạn",t:"date"}]} onClose=${close}
+   onDelete=${!isNew&&(()=>confirm("Xóa quỹ và toàn bộ lịch sử tiết kiệm của quỹ này?",()=>{C("saves",l=>l.filter(x=>x.fund!==M.id));C("funds",l=>l.filter(x=>x.id!==M.id));close()}))} onSave=${f=>{if(!f.n)return;const o={id:M.id||uid(),n:f.n,target:Number(f.target)||0,due:f.due||""};C("funds",l=>isNew?[...l,o]:l.map(x=>x.id===o.id?o:x));close()}}/>`;
+  if(k==="save"){const fn=core.funds.map(f=>f.n);return h`<${Modal} title=${isNew?"Ghi tiết kiệm":"Sửa khoản tiết kiệm"} init=${{...M,fundName:M.fundName||fn[0],amount:M.amount||""}} fields=${[{k:"fundName",l:"Quỹ",t:"select",o:fn},{k:"amount",l:"Số tiền (âm = rút)",t:"number"},{k:"date",l:"Ngày",t:"date"},{k:"note",l:"Ghi chú"}]} onClose=${close}
+   onDelete=${!isNew&&(()=>{C("saves",l=>l.filter(x=>x.id!==M.id));close()})} onSave=${f=>{const a=Number(f.amount),fu=core.funds.find(x=>x.n===f.fundName);if(!a||!fu||!f.date)return say("Nhập số tiền, quỹ và ngày");const s={id:M.id||uid(),fund:fu.id,amount:a,date:f.date,note:f.note||""};C("saves",l=>isNew?[...l,s]:l.map(x=>x.id===s.id?s:x));close();say("Đã ghi nhận")}}/>`}
+  if(k==="xfer"){const fn=core.funds.map(f=>f.n);return h`<${Modal} title="Chuyển tiền giữa các quỹ" init=${{...M,from:fn[0],to:fn[1]||fn[0]}} fields=${[{k:"from",l:"Từ quỹ",t:"select",o:fn},{k:"to",l:"Đến quỹ",t:"select",o:fn},{k:"amount",l:"Số tiền",t:"number"},{k:"date",l:"Ngày",t:"date"}]} onClose=${close} saveText="Chuyển" onSave=${f=>{const a=Number(f.amount),a1=core.funds.find(x=>x.n===f.from),b1=core.funds.find(x=>x.n===f.to);if(!(a>0)||!a1||!b1||a1.id===b1.id)return say("Chọn hai quỹ khác nhau và số tiền hợp lệ");if(a>fundBal(a1.id))return say("Quỹ nguồn không đủ số dư");
+   C("saves",l=>[...l,{id:uid(),fund:a1.id,amount:-a,date:f.date,note:"Chuyển sang "+b1.n},{id:uid(),fund:b1.id,amount:a,date:f.date,note:"Nhận từ "+a1.n}]);close();say("Đã chuyển quỹ")}}/>`}
+  if(k==="dream")return h`<${Modal} title=${isNew?"Gieo ước mơ mới":"Quả cầu ước mơ"} init=${{...M,color:M.color||"#E8B9BD",p:M.p||0,cost:M.cost||""}} fields=${[{k:"name",l:"Tên ước mơ"},{k:"note",l:"Mô tả / ý nghĩa",t:"area"},{k:"emoji",l:"Biểu tượng",t:"select",o:["🌸","💎","📚","✈️","🎓","🏡","🌱","⭐","💰","🎨","💪","❤️"]},{k:"color",l:"Màu quả cầu (mã màu)",t:"color"},{k:"due",l:"Thời hạn mong muốn",t:"date"},{k:"prio",l:"Ưu tiên",t:"select",o:["Cao","Trung bình","Thấp"]},{k:"cost",l:"Chi phí dự kiến (VNĐ)",t:"number"},{k:"p",l:"Tiến độ (%)",t:"number"},{k:"img",l:"Ảnh minh họa (dán đường dẫn https)"}]} onClose=${close}
+   onDelete=${!isNew&&(()=>confirm("Xóa quả cầu này?",()=>{C("dreams",l=>l.filter(x=>x.id!==M.id));close()}))} onSave=${f=>{if(!f.name)return say("Hãy đặt tên ước mơ");const d={...M,...f,id:M.id||uid(),created:M.created||today(),p:Math.min(100,Number(f.p)||0),cost:Number(f.cost)||0,done:!!M.done};C("dreams",l=>isNew?[d,...l]:l.map(x=>x.id===d.id?d:x));close();say(isNew?"Một ước mơ mới đã nở":"Đã cập nhật")}}>
+   ${!isNew&&h`<div className="acts" style=${{justifyContent:"flex-start",marginTop:0}}><button className="btn s" onClick=${()=>completeDream(M,!M.done)}>${M.done?"Khôi phục":"✓ Đã hoàn thành — gặt hái"}</button></div>`}${M.img&&/^https:/.test(M.img)&&h`<small>Ảnh chỉ hiển thị khi nguồn cho phép.</small>`}<//>`;
+  if(k==="ev")return h`<${Modal} title=${isNew?"Sự kiện mới":"Sửa sự kiện"} init=${M} fields=${[{k:"name",l:"Tên sự kiện"},{k:"date",l:"Ngày bắt đầu",t:"date"},{k:"end",l:"Ngày kết thúc (nếu nhiều ngày)",t:"date"},{k:"time",l:"Giờ bắt đầu",t:"time"},{k:"etime",l:"Giờ kết thúc",t:"time"},{k:"cal",l:"Lịch",t:"select",o:calN},{k:"rep",l:"Lặp lại",t:"select",o:["Không","Hằng ngày","Hằng tuần","Hằng tháng","Hằng năm"]},{k:"remind",l:"Nhắc trước",t:"select",o:["Không","5 phút","15 phút","30 phút","1 giờ","1 ngày"]},{k:"note",l:"Ghi chú"}]} onClose=${close}
+   onDelete=${!isNew&&(()=>confirm("Xóa sự kiện (mọi lần lặp)?",()=>{C("events",l=>l.filter(x=>x.id!==M.id));close()}))} onSave=${f=>{if(!f.name||!f.date)return say("Nhập tên và ngày");if(f.end&&f.end<f.date)return say("Ngày kết thúc phải sau ngày bắt đầu");const e={...f,id:M.id||uid()};C("events",l=>isNew?[...l,e]:l.map(x=>x.id===e.id?e:x));close();say("Đã lưu sự kiện")}}/>`;
+  if(k==="habit")return h`<${Modal} title="Thói quen mới" init=${{}} fields=${[{k:"n",l:"Tên thói quen"}]} onClose=${close} onSave=${f=>{if(!f.n)return;C("habits",l=>[...l,{id:uid(),n:f.n}]);close()}}/>`;
+  if(k==="goal")return h`<${Modal} title=${isNew?"Mục tiêu mới":"Sửa mục tiêu"} init=${{...M,fundName:(core.funds.find(f=>f.id===M.fund)||{}).n||"(Không liên kết)"}} fields=${[{k:"name",l:"Tên mục tiêu"},{k:"area",l:"Lĩnh vực",t:"select",o:core.gcats},{k:"note",l:"Mô tả / ghi chú",t:"area"},{k:"due",l:"Thời hạn",t:"date"},{k:"prio",l:"Ưu tiên",t:"select",o:["Cao","Trung bình","Thấp"]},{k:"status",l:"Trạng thái",t:"select",o:["Đang thực hiện","Chưa bắt đầu","Tạm dừng","Hoàn thành"]},{k:"p",l:"Tiến độ % (nếu không dùng bước nhỏ)",t:"number"},{k:"fundName",l:"Liên kết quỹ tiết kiệm",t:"select",o:["(Không liên kết)",...core.funds.map(f=>f.n)]}]} onClose=${close}
+   onDelete=${!isNew&&(()=>confirm("Xóa mục tiêu này?",()=>{C("goals",l=>l.filter(x=>x.id!==M.id));close()}))} onSave=${f=>{if(!f.name)return;const fu=core.funds.find(x=>x.n===f.fundName),g={...M,...f,id:M.id||uid(),p:Math.min(100,Number(f.p)||0),fund:fu?fu.id:"",ms:M.ms||[]};C("goals",l=>isNew?[g,...l]:l.map(x=>x.id===g.id?g:x));close()}}/>`;
+  if(k==="cat")return h`<${Modal} title=${M.old?"Sửa danh mục":"Danh mục mới"} init=${M} fields=${[{k:"n",l:"Tên danh mục"},{k:"c",l:"Màu",t:"color"}]} onClose=${close}
+   onDelete=${M.old&&(()=>confirm("Xóa danh mục? Các giao dịch cũ vẫn được giữ.",()=>{C("cats",l=>l.filter(x=>x.n!==M.old));close()}))} onSave=${f=>{if(!f.n)return;if(f.n!==M.old&&catN.includes(f.n))return say("Tên đã tồn tại");
+    if(M.old&&f.n!==M.old)T(l=>l.map(t=>t.category===M.old?{...t,category:f.n}:t));C("cats",l=>M.old?l.map(x=>x.n===M.old?{n:f.n,c:f.c}:x):[...l,{n:f.n,c:f.c}]);close()}}/>`;
+  return null};
+
+ return h`<div className="app"><aside className="side"><div className="brand"><span className="seal" aria-hidden="true">花</span>Still & Bloom<small>PERSONAL JOURNAL</small></div>
+  ${nav.map(([id,i,l])=>h`<button key=${id} className=${"nv"+(page===id?" on":"")} onClick=${()=>setPage(id)}><span>${i}</span>${l}</button>`)}
+  <button className="pill" onClick=${()=>{if(status==="error")setTick(t=>t+1);else setPage("data")}}><b className=${SL[1]}>● ${SL[0]}</b><small>${status==="local"?"Không đồng bộ thiết bị":"Dữ liệu riêng của em"}</small></button></aside>
+  <main className="main">${!loaded?h`<div className="card"><${Empty} t="Đang tải dữ liệu của em..."/></div>`:pages[page]()}</main>
+  <nav className="mob">${nav.map(([id,i,l])=>h`<button key=${id} className=${page===id?"on":""} onClick=${()=>setPage(id)}><span>${i}</span>${l.split(" ")[0]}</button>`)}</nav>
+  ${renderModal()}
+  ${ask&&h`<div className="shade" onClick=${()=>setAsk(null)}><div className="modal" onClick=${e=>e.stopPropagation()}><h3>Xác nhận</h3><p>${ask.msg}</p><div className="acts"><button className="btn s" onClick=${()=>setAsk(null)}>Hủy</button><button className="btn d" onClick=${()=>{const f=ask.fn;setAsk(null);f()}}>Đồng ý</button></div></div></div>`}
+  ${burst&&h`<div className="burst">${burst}🎉</div>`}${toast&&h`<div className="toast">${toast}</div>`}</div>`;
+}
+window.__sb=(window.supabase&&window.SB_CONFIG&&SB_CONFIG.url&&SB_CONFIG.anonKey)?supabase.createClient(SB_CONFIG.url,SB_CONFIG.anonKey):null;
+function Gate(){
+ const [s,setS]=useState(undefined),[em,setEm]=useState(""),[pw,setPw]=useState(""),[msg,setMsg]=useState(""),[busy,setBusy]=useState(false),sb=window.__sb;
+ useEffect(()=>{if(!sb)return;sb.auth.getSession().then(({data})=>setS(data.session));const {data:l}=sb.auth.onAuthStateChange((_e,x)=>setS(x));return()=>l.subscription.unsubscribe()},[]);
+ if(!sb)return h`<div className="main"><div className="card"><h3>Chưa cấu hình Supabase</h3><p>Mở tệp <b>config.js</b> và điền SUPABASE_URL cùng anon key theo README.</p></div></div>`;
+ if(s===undefined)return h`<div className="main"><div className="card"><${Empty} t="Đang tải..."/></div></div>`;
+ if(s)return h`<div><button className="btn s" style=${{position:"fixed",top:"calc(10px + env(safe-area-inset-top,0px))",right:10,zIndex:40}} onClick=${()=>sb.auth.signOut()}>Đăng xuất</button><${App} key=${s.user.id}/></div>`;
+ const go=async up=>{setMsg("");if(!/^\S+@\S+\.\S+$/.test(em))return setMsg("Email không hợp lệ.");if(pw.length<8)return setMsg("Mật khẩu cần ít nhất 8 ký tự.");
+  setBusy(true);const r=up?await sb.auth.signUp({email:em,password:pw}):await sb.auth.signInWithPassword({email:em,password:pw});setBusy(false);
+  if(r.error)setMsg(r.error.message);else if(up&&!r.data.session)setMsg("Đã gửi email xác nhận. Hãy xác nhận rồi quay lại đăng nhập.")};
+ return h`<div className="main" style=${{maxWidth:420,paddingTop:"10vh"}}><div className="card"><div className="brand" style=${{padding:0,marginBottom:14}}><span className="seal" aria-hidden="true">花</span>Still & Bloom<small>PERSONAL JOURNAL</small></div>
+  <div className="field"><label htmlFor="em">Email</label><input id="em" type="email" autoComplete="email" value=${em} onInput=${e=>setEm(e.target.value)}/></div>
+  <div className="field"><label htmlFor="pw">Mật khẩu (từ 8 ký tự)</label><input id="pw" type="password" autoComplete="current-password" value=${pw} onInput=${e=>setPw(e.target.value)} onKeyDown=${e=>e.key==="Enter"&&go(false)}/></div>
+  ${msg&&h`<p role="alert" className="bad">${msg}</p>`}
+  <div className="acts"><button className="btn s" disabled=${busy} onClick=${()=>go(true)}>Đăng ký</button><button className="btn" disabled=${busy} onClick=${()=>go(false)}>Đăng nhập</button></div></div></div>`}
+ReactDOM.createRoot(document.getElementById("root")).render(h`<${Gate}/>`);
+</script>
+</body>
+</html>

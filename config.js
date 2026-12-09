@@ -1,6 +1,5 @@
-// Cấu hình công khai (an toàn để đưa lên GitHub): Project URL và anon key.
-// Dữ liệu được bảo vệ bởi Row Level Security. TUYỆT ĐỐI KHÔNG dán service_role key vào đây.
+// Cấu hình công khai
 window.SB_CONFIG = {
-  url: "",      // ví dụ: https://abcdxyz.supabase.co
-  anonKey: ""   // khóa "anon" / "publishable" trong Supabase > Project Settings > API
+  url: "https://ixqoxixaaadovsiftkjj.supabase.co",
+  anonKey: "sb_publishable_Z57NBSHasiivJyXqFjXSjQ_s1sFuavq"
 };

@@ -195,7 +195,7 @@ function App(){
  useEffect(()=>{let un=null,dead=false,to=null;
   (async()=>{const st=await openStore();if(dead)return;store.current=st;
    if(!st){try{const raw=localStorage.getItem(LK);if(raw)setS(JSON.parse(raw))}catch(e){}setStatus("local");setLoaded(true);return}
-   to=setTimeout(()=>{setLoaded(true);setStatus("error")},10000);
+   to=setTimeout(()=>{window.__lastErr="Hết thời gian chờ máy chủ (10 giây): kiểm tra url và anonKey trong config.js";setLoaded(true);setStatus("error")},10000);
    un=st.db.collection("data/users/"+st.id).onSnapshot(snap=>{
     if(dirty.current||(snap.metadata&&snap.metadata.hasPendingWrites))return;
     if(snap.metadata&&snap.metadata.fromCache&&!snap.docs.length)return;
@@ -203,7 +203,7 @@ function App(){
     const changed=Object.keys(docs).some(k=>last.current[k]!==docs[k])||Object.keys(last.current).some(k=>!(k in docs));
     clearTimeout(to);
     if(changed||!inited.current){inited.current=true;last.current={...docs};try{setS(compose(docs))}catch(e){setStatus("error");return}}
-    setLoaded(true);setStatus(s=>s==="saving"?s:"saved")},()=>{setStatus("error");setLoaded(true)})})();
+    setLoaded(true);setStatus(s=>s==="saving"?s:"saved")},e=>{window.__lastErr="Đọc dữ liệu: "+((e&&e.message)||e);setStatus("error");setLoaded(true)})})();
   return()=>{dead=true;clearTimeout(to);un&&un()}},[]);
  /* lưu (debounce) */
  useEffect(()=>{if(!loaded||!dirty.current)return;
@@ -214,7 +214,7 @@ function App(){
    for(const k in docs){if(last.current[k]===docs[k]||(!(k in last.current)&&(docs[k]==="[]"||docs[k]==="{}")))continue;
     const prev=last.current[k];last.current[k]=docs[k];
     jobs.push(db.doc("data/users/"+id+"/"+k).set({j:docs[k]}).catch(e=>{last.current[k]=prev;throw e}))}
-   try{await Promise.all(jobs);dirty.current=false;setStatus("saved")}catch(e){console.error(e);setStatus("error")}},800);
+   try{await Promise.all(jobs);dirty.current=false;setStatus("saved")}catch(e){console.error(e);window.__lastErr=(e&&(e.message||e.details))||String(e);setStatus("error")}},800);
   return()=>clearTimeout(t)},[S,loaded,tick]);
  /* nhắc nhở khi đang mở trang */
  useEffect(()=>{const RM={"5 phút":5,"15 phút":15,"30 phút":30,"1 giờ":60,"1 ngày":1440};
@@ -355,7 +355,7 @@ function App(){
    <div style=${{textAlign:"right"}}><b>${gp(g)}%</b><br/><button className="lk" onClick=${()=>setModal({k:"goal",d:g})}>Sửa</button></div></div>`}):h`<${Empty} t="Hãy đặt mục tiêu đầu tiên cho năm nay"/>`}</div></div>`};
 
  const data=()=>h`<div><${Head} t="Dữ liệu & Đồng bộ" s="Sao lưu, nhập, xuất và quản lý danh mục."/>
-  <div className="card"><h3>Trạng thái lưu trữ</h3><p>${status==="local"?"⚠️ Chưa kết nối lưu trữ đám mây: dữ liệu chỉ được lưu trong trình duyệt của thiết bị này (bộ nhớ cục bộ, có thể mất khi xóa dữ liệu trình duyệt) và KHÔNG đồng bộ sang thiết bị khác. Hãy đăng nhập để dữ liệu được lưu lên máy chủ.":status==="error"?"❌ Có lỗi khi kết nối hoặc ghi dữ liệu. Thay đổi mới nhất có thể chưa được lưu.":"✅ Dữ liệu được lưu trong cơ sở dữ liệu Supabase của tài khoản em (mỗi người chỉ đọc được dữ liệu của mình nhờ Row Level Security), đồng bộ thời gian thực giữa các thiết bị cùng tài khoản."}</p>
+  <div className="card"><h3>Trạng thái lưu trữ</h3><p>${status==="local"?"⚠️ Chưa kết nối lưu trữ đám mây: dữ liệu chỉ được lưu trong trình duyệt của thiết bị này (bộ nhớ cục bộ, có thể mất khi xóa dữ liệu trình duyệt) và KHÔNG đồng bộ sang thiết bị khác. Hãy đăng nhập để dữ liệu được lưu lên máy chủ.":status==="error"?"❌ Có lỗi khi kết nối hoặc ghi dữ liệu. Thay đổi mới nhất có thể chưa được lưu. Chi tiết: "+(window.__lastErr||"không rõ"):"✅ Dữ liệu được lưu trong cơ sở dữ liệu Supabase của tài khoản em (mỗi người chỉ đọc được dữ liệu của mình nhờ Row Level Security), đồng bộ thời gian thực giữa các thiết bị cùng tài khoản."}</p>
    <small>Đồng bộ nhiều thiết bị: mở cùng địa chỉ website này trên thiết bị khác, đăng nhập cùng tài khoản. Dữ liệu được chia nhỏ theo tháng để dùng được nhiều năm. Nên xuất JSON định kỳ để sao lưu.</small></div>
   <div className="g2"><div className="card"><h3>Sao lưu</h3><div className="row"><button className="btn" onClick=${exportJSON}>Xuất JSON</button><button className="btn s" onClick=${exportCSV}>Xuất giao dịch CSV</button><label className="btn s">Nhập JSON<input type="file" accept="application/json,.json" style=${{display:"none"}} onChange=${e=>{importJSON(e.target.files[0]);e.target.value=""}}/></label></div></div>
   <div className="card"><h3>Thông báo</h3><div className="row"><button className="btn s" onClick=${()=>{try{Notification.requestPermission().then(r=>say(r==="granted"?"Đã bật thông báo":"Chưa được cấp quyền"))}catch(e){say("Trình duyệt không hỗ trợ")}}}>Bật thông báo trình duyệt</button></div><small>Nhắc nhở chỉ hoạt động khi trang đang mở (trang web không thể chạy nền khi đã đóng).</small></div></div>
@@ -406,7 +406,7 @@ function App(){
 
  return h`<div className="app"><aside className="side"><div className="brand"><span className="seal" aria-hidden="true">花</span>Still & Bloom<small>PERSONAL JOURNAL</small></div>
   ${nav.map(([id,i,l])=>h`<button key=${id} className=${"nv"+(page===id?" on":"")} onClick=${()=>setPage(id)}><span>${i}</span>${l}</button>`)}
-  <button className="pill" onClick=${()=>{if(status==="error")setTick(t=>t+1);else setPage("data")}}><b className=${SL[1]}>● ${SL[0]}</b><small>${status==="local"?"Không đồng bộ thiết bị":"Dữ liệu riêng của em"}</small></button></aside>
+  <button className="pill" onClick=${()=>{if(status==="error")setTick(t=>t+1);else setPage("data")}}><b className=${SL[1]}>● ${SL[0]}</b><small>${status==="local"?"Không đồng bộ thiết bị":status==="error"?(window.__lastErr||"").slice(0,90):"Dữ liệu riêng của em"}</small></button></aside>
   <main className="main">${!loaded?h`<div className="card"><${Empty} t="Đang tải dữ liệu của em..."/></div>`:pages[page]()}</main>
   <nav className="mob">${nav.map(([id,i,l])=>h`<button key=${id} className=${page===id?"on":""} onClick=${()=>setPage(id)}><span>${i}</span>${l.split(" ")[0]}</button>`)}</nav>
   ${renderModal()}

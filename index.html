@@ -97,6 +97,83 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 .mob{display:flex;position:fixed;bottom:0;left:0;right:0;background:var(--paper);border-top:1px solid var(--line);z-index:20;overflow-x:auto;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
 .mob button{flex:1;min-width:58px;border:0;background:none;color:var(--muted);font-size:10px;display:flex;flex-direction:column;align-items:center;gap:2px}.mob button.on{color:var(--navy);font-weight:600}.mob span{font-size:17px}
 .cd{min-height:58px;padding:3px}.cd u{display:none}.br{grid-template-columns:80px 1fr auto}}
+/* ===== Đăng nhập · Đăng ký · Onboarding (phạm vi .ob) ===== */
+.ob{--bg:#F3EEE4;--paper:#FBF8F1;--navy:#2E3430;--text:#3B403D;--muted:#6F7468;--line:#D8CDB4;--soft:#ECE6D8;--red:#A8453A;--gold:#B8A07A;--blue:#4F6B7C;color:var(--text);color-scheme:light;position:fixed;inset:0;z-index:10;overflow:auto;
+background:radial-gradient(ellipse at 18% 8%,rgba(255,232,178,.7),transparent 55%),radial-gradient(ellipse at 88% 28%,rgba(214,166,190,.38),transparent 55%),linear-gradient(180deg,#CBDFDC 0%,#DCE6CE 42%,#B6CE9E 74%,#8DB082 100%)}
+.ob:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.32;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E")}
+.ob :focus-visible{outline:3px solid #9A6B12;outline-offset:2px}
+.ob-in{position:relative;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:calc(18px + env(safe-area-inset-top,0px)) 16px calc(28px + env(safe-area-inset-bottom,0px))}
+.ob-by{font:italic 500 17px "Cormorant Garamond",Georgia,serif;color:#4a4033;letter-spacing:.5px;text-align:center;width:100%}.ob-by b{font-weight:600;font-style:normal;letter-spacing:2px;text-transform:uppercase;font-size:15px}
+.ob-art{position:relative;width:min(360px,80vw)}.ob-svg{display:block;width:100%;height:auto}.ob-art .ob-owl{position:absolute;left:12%;top:-2%;width:76%}
+.ob-owl{position:relative}.ob-owl .ob-crop{aspect-ratio:1280/760;overflow:hidden}.ob-owl img{display:block;width:100%}
+.ob-owlfb{aspect-ratio:1280/760;display:grid;place-items:center;text-align:center;border:2px dashed #6B4A2F;border-radius:10px;font-size:11px;color:#4a4033;padding:8px}
+.ob-board,.ob-card{position:relative;width:min(400px,100%);padding:24px 24px 20px;background:linear-gradient(#FCF8EC,#F3EBD8);border-radius:5px 10px 6px 12px;box-shadow:0 0 0 2px #4d321f,0 0 0 7px #8B5E3C,0 0 0 8px #4d321f,0 16px 30px rgba(60,40,20,.3);transform:rotate(.35deg)}
+.ob-board:before,.ob-board:after,.ob-card:before,.ob-card:after{content:"";position:absolute;top:9px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d9c9a0,#6b5636)}.ob-board:before,.ob-card:before{left:10px}.ob-board:after,.ob-card:after{right:10px}
+.ob h2{font-size:26px;margin:2px 0 14px}.ob .brand{padding:0;margin-bottom:6px}.ob p{margin:0 0 10px;line-height:1.5}
+.ob input{background:#fff;color:#2E3430;border:1px solid #B9AB88;font-size:15px;padding:11px 12px;width:100%}.ob .field label{color:#5b5f56;font-size:12px}
+.ob-pw{position:relative}.ob-pw input{padding-right:64px}.ob-pw button{position:absolute;right:4px;top:4px;bottom:4px;border:0;background:none;color:var(--blue);font-size:12px;padding:0 10px}
+.ob .btn{padding:11px 18px;font-size:14px}.ob .btn:disabled{opacity:.6;cursor:progress}.ob .btn.s{background:#EBE0C6}.ob .lk{color:#3F5E70;text-decoration:underline;font-size:13px}
+.ob-err{color:#A33B2C;font-size:13px}.ob-ok{color:#3E6B45;font-size:13px}.ob-sw{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}
+.ob-say{font:italic 600 26px "Cormorant Garamond",Georgia,serif;color:#2E3430;text-align:center;min-height:32px;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.ob-hint{font-size:12px;color:var(--muted)}
+.ob-row{flex-direction:column}.ob-split{display:flex;flex-direction:column;gap:22px;width:min(980px,100%);align-items:stretch}.ob-split>*{min-width:0}
+@media(min-width:860px){.ob-auth{flex-direction:row;gap:48px;flex-wrap:wrap}.ob-auth .ob-by{position:absolute;top:calc(18px + env(safe-area-inset-top,0px));left:0}.ob-split{flex-direction:row;align-items:flex-start}.ob-split>.ob-paper{flex:1.35}.ob-split>.ob-card{flex:1;margin-top:10px}}
+@media(max-width:859px){.ob-art{width:min(280px,66vw)}}
+.ob-paper{background:#F6EEDA;border:1px solid #C9B88F;border-radius:3px 9px 4px 10px;padding:28px 26px;min-height:300px;box-shadow:0 12px 26px rgba(60,40,20,.25),inset 0 0 40px rgba(180,150,90,.18);font-family:var(--letter-font,"Cormorant Garamond",Georgia,serif);font-size:var(--letter-size,20px);line-height:1.6;color:#33291d;transform-origin:top;animation:ob-unfold .9s ease both}
+.ob-paper h3{font-size:26px;margin-bottom:10px}.ob-paper p{white-space:pre-line}.ob-sign{text-align:right;font-style:italic;margin-top:16px}
+.ob-ph{display:block;height:7px;border-radius:4px;background:#D9CBA8;margin:14px 0}.ob-draft{font:600 11px Inter,sans-serif;letter-spacing:.5px;color:#8B5E3C;border:1px dashed #8B5E3C;padding:6px 8px;border-radius:4px}
+@keyframes ob-unfold{from{opacity:0;transform:scaleY(.15)}to{opacity:1;transform:none}}@keyframes ob-in{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:none}}
+/* thư */
+.ob-deliv{--w:min(420px,92vw);--oh:calc(var(--w)*.594);position:relative;width:var(--w);height:calc(var(--oh) + 190px);--ex:50%;--ey:calc(var(--oh) + 92px);--es:.88}
+.ob-deliv.got{--es:1}
+.ob-deliv .env{opacity:0;visibility:hidden}.ob-deliv.got .env{opacity:1;visibility:visible;transition:opacity 1s ease .3s,transform 1s ease .3s}
+.env{position:absolute;width:240px;height:156px;left:var(--ex);top:var(--ey);margin:-78px 0 0 -120px;transform:scale(var(--es));perspective:700px;transition:left .9s ease,top .9s ease,transform .9s ease;filter:drop-shadow(0 6px 8px rgba(60,40,20,.3))}
+.env>*{position:absolute}.env-back{inset:0;background:#E7D8B6;border:1px solid #6b5636;border-radius:3px}
+.env-sheet{left:12px;right:12px;top:10px;bottom:10px;background:#FBF6EA;border:1px solid #cdbf9c;padding:12px;z-index:1;transition:transform .9s ease}
+.env-front{inset:0;z-index:2;background:#DCCB9F;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.env-flap{left:0;right:0;top:0;height:60%;z-index:3;background:#CDBB8B;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease}
+.env.flap .env-flap,.env.paper .env-flap{transform:rotateX(180deg);z-index:0}
+.env-seal{left:50%;top:56%;margin:-20px 0 0 -20px;width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#C95A4B,#8E2F28);color:#F3D9C9;display:grid;place-items:center;z-index:4;font-size:18px;box-shadow:0 2px 4px rgba(0,0,0,.35);transition:transform .7s ease,opacity .5s ease}
+.env.seal .env-seal,.env.flap .env-seal,.env.paper .env-seal{transform:translateY(60px) rotate(18deg);opacity:0}.env.paper .env-sheet{transform:translateY(-62%)}
+.env-sheet i{display:block;height:5px;margin:9px 0;background:#d9cdb0;border-radius:3px}
+/* cánh cửa mở */
+.ob-door{position:absolute;inset:0;display:grid;place-items:center;overflow:hidden}
+.dr{position:relative;width:min(230px,56vw);aspect-ratio:230/330;perspective:900px;border-radius:115px 115px 0 0;background:radial-gradient(circle,#FFF3C4,#F7D98C 60%,#E9B96A)}
+.dr-leaf{position:absolute;top:0;bottom:0;width:50%;background:repeating-linear-gradient(90deg,#8B5E3C 0 22px,#6E4630 22px 24px);border:2px solid #4d321f}
+.dr-l{left:0;border-radius:115px 0 0 0;transform-origin:left;animation:dr-l 1.1s .35s ease-in forwards}.dr-r{right:0;border-radius:0 115px 0 0;transform-origin:right;animation:dr-r 1.1s .35s ease-in forwards}
+.dr-leaf:after{content:"";position:absolute;top:56%;width:11px;height:11px;border-radius:50%;background:#D8B25A;border:1px solid #6b5636}.dr-l:after{right:10px}.dr-r:after{left:10px}
+@keyframes dr-l{to{transform:rotateY(-105deg)}}@keyframes dr-r{to{transform:rotateY(105deg)}}
+.dr-glow{position:fixed;left:50%;top:50%;width:40px;height:40px;margin:-20px;border-radius:50%;background:radial-gradient(circle,#FFFBE8,#FFF0B8 55%,rgba(255,240,184,0));opacity:0;animation:dr-g 1.3s 1.2s ease-in forwards}
+@keyframes dr-g{0%{opacity:0;transform:scale(1)}30%{opacity:1}100%{opacity:1;transform:scale(70)}}
+.ob-greet{display:grid;place-items:center;min-height:100%;text-align:center;padding:20px}.ob-greet h1{font-size:clamp(32px,6vw,52px);animation:ob-in .9s ease both}
+@media(prefers-reduced-motion:reduce){.ob *,.ob *:before,.ob *:after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}}
+
+/* Herjews: chỉ dùng transform/opacity để nhẹ cho điện thoại */
+.hj{animation:hj-in 1.2s cubic-bezier(.2,.8,.2,1) both}.ob-crop{position:relative}
+.hj-base{transform-origin:14% 56%;will-change:transform;animation:hj-sway 8.6s ease-in-out infinite}
+.hj-l,.hj-pose{position:absolute;left:0;top:0;width:100%;will-change:transform}.hj-stack{position:absolute;inset:0}
+.hj-head{animation:hj-head 9.1s ease-in-out infinite}.hj-wing{animation:hj-wing 6.3s ease-in-out infinite}.hj-tail{animation:hj-tail 7.7s ease-in-out infinite}.hj-body{animation:hj-breath 4.9s ease-in-out infinite}
+.hj-eyes-closed{opacity:0}.hj-blink .hj-eyes-closed{opacity:1}.hj-blink .hj-eyes-open{opacity:0}
+.hj-pose{opacity:0;transition:opacity .7s ease}.hj-pose.on{opacity:1}.hj-posed .hj-base,.hj-posed .hj-stack{opacity:0;transition:opacity .7s ease}
+@keyframes hj-in{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@keyframes hj-sway{0%,100%{transform:rotate(-.45deg)}50%{transform:rotate(.55deg)}}
+@keyframes hj-head{0%,100%{transform:rotate(0)}22%{transform:rotate(-3deg)}48%{transform:rotate(-3deg)}62%{transform:rotate(1.5deg)}80%{transform:rotate(1.5deg)}}
+@keyframes hj-wing{0%,100%{transform:rotate(0)}40%{transform:rotate(1.2deg)}70%{transform:rotate(-.6deg)}}
+@keyframes hj-tail{0%,100%{transform:rotate(0)}50%{transform:rotate(1.8deg)}}
+@keyframes hj-breath{0%,100%{transform:scale(1)}50%{transform:scale(1.008)}}
+@media(prefers-reduced-motion:reduce){.hj,.hj *{animation:none!important}}
+
+.hs{display:block;width:100%;height:auto;overflow:visible}.hs-sway{transform-origin:210px 200px;animation:hj-sway 8.6s ease-in-out infinite}
+.hs-body{transform-origin:210px 200px;animation:hj-breath 4.9s ease-in-out infinite}.hs-tail{transform-origin:210px 170px;animation:hj-tail 7.7s ease-in-out infinite}
+.hs-pw{transition:transform .8s cubic-bezier(.3,.7,.2,1)}.hs-head,.hs-hd-i{transform-origin:210px 106px}.hs-hd-i{animation:hj-head 9.1s ease-in-out infinite}
+.hs-wl{transform-origin:182px 114px}.hs-wr{transform-origin:238px 114px}.hs-wi{animation:hj-wing 6.3s ease-in-out infinite}
+.hs-eyes{transform-origin:210px 86px;animation:hs-blink var(--bd,5s) ease-in-out infinite}.hs-lids{opacity:0;animation:hs-lid var(--bd,5s) ease-in-out infinite}
+@keyframes hs-blink{0%,40%,46%,100%{transform:scaleY(1)}43%{transform:scaleY(.06)}}@keyframes hs-lid{0%,40%,46%,100%{opacity:0}43%{opacity:1}}
+.hs-fl{transform-origin:192px 197px}.hs-env{opacity:0;transition:opacity .5s ease,transform 1s ease-in}.hs-t1,.hs-t3{transform-origin:192px 197px}
+.hs-hold .hs-head{transform:rotate(6deg) translateY(3px)}.hs-hold .hs-fl{transform:translate(10px,-34px)}.hs-hold .hs-env{opacity:1}
+.hs-release .hs-head{transform:rotate(-4deg) translateY(-2px)}.hs-release .hs-fl{transform:translate(10px,-34px)}.hs-release .hs-t1{transform:rotate(-24deg)}.hs-release .hs-t3{transform:rotate(24deg)}
+.hs-release .hs-wl{transform:rotate(26deg)}.hs-release .hs-wr{transform:rotate(-26deg)}.hs-release .hs-env{opacity:0;transform:translateY(58px)}
+@media(prefers-reduced-motion:reduce){.hs *{animation:none!important}.hs-lids{opacity:0}}
 </style>
 </head>
 <body>
@@ -107,6 +184,8 @@ body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="config.js"></script>
+<script src="letter-content.js"></script>
+<script src="herjews-config.js"></script>
 <script>
 const {useState,useEffect,useMemo,useRef}=React, h=htm.bind(React.createElement);
 const pad=n=>String(n).padStart(2,"0"), ymd=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()), today=()=>ymd(new Date());
@@ -596,20 +675,173 @@ function App(){
   ${burst&&h`<div className="burst">${burst}🎉</div>`}${toast&&h`<div className="toast">${toast}</div>`}</div>`;
 }
 window.__sb=(window.supabase&&window.SB_CONFIG&&SB_CONFIG.url&&SB_CONFIG.anonKey)?supabase.createClient(SB_CONFIG.url,SB_CONFIG.anonKey):null;
+/* ===== Đăng nhập · Đăng ký · Onboarding ===== */
+const reduceMotion=()=>!!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+const cleanName=s=>(s||"").replace(/[\u0000-\u001f\u007f]/g,"").replace(/\s+/g," ").trim();
+const nameErr=(s,max,label)=>!s?label+" không được để trống.":s.length>max?label+" tối đa "+max+" ký tự.":"";
+const AUTH_ERR={"Invalid login credentials":"Email hoặc mật khẩu chưa đúng.","User already registered":"Email này đã được đăng ký. Hãy đăng nhập.","Email not confirmed":"Email chưa được xác nhận. Hãy kiểm tra hộp thư."};
+const authMsg=m=>AUTH_ERR[m]||m;
+const errTxt=x=>(x&&(x.message||x.details))||String(x);
+/* Trạng thái onboarding nằm ở bảng public.profiles (xem migration_onboarding.sql) */
+const PF={
+ async load(sb,me){const {data,error}=await sb.from("profiles").select("*").eq("user_id",me).maybeSingle();if(error)throw error;
+  return data||{user_id:me,display_name:null,forest_name:null,letter_received:false,letter_opened:false,onboarding_completed:false}},
+ /* Kiểm tra thứ tự onboarding ở client (database vẫn có CHECK constraint làm lớp bảo vệ cuối) */
+ check(r){if((r.letter_received||r.forest_name)&&!r.display_name)throw new Error("Cần đặt tên người chăm vườn trước.");
+  if(r.letter_opened&&!r.letter_received)throw new Error("Cần nhận thư trước khi mở thư.");
+  if(r.onboarding_completed&&!(r.letter_opened&&r.forest_name&&r.display_name))throw new Error("Cần mở thư và đặt tên khu rừng trước khi hoàn tất.")},
+ /* Luôn gửi ĐẦY ĐỦ các cột: lấy trạng thái mới nhất từ server, chỉ ghi đè các trường trong patch, không bao giờ hạ cờ true về false */
+ async save(sb,me,patch){const base=await PF.load(sb,me),n={...base,...patch};
+  for(const k of["letter_received","letter_opened","onboarding_completed"])n[k]=!!(base[k]||patch[k]);
+  PF.check(n);
+  const row={user_id:me,display_name:n.display_name??null,forest_name:n.forest_name??null,letter_received:n.letter_received,letter_opened:n.letter_opened,onboarding_completed:n.onboarding_completed,updated_at:new Date().toISOString()};
+  const {data,error}=await sb.from("profiles").upsert(row,{onConflict:"user_id"}).select().single();if(error)throw error;return data}};
+
+/* ----- Hình minh họa: SVG tạm, thay được bằng tranh vẽ tay ----- */
+const IVY=(()=>{const o=[];for(let i=0;i<26;i++){const a=Math.PI*i/25;o.push([210-Math.cos(a)*88+(i*37%7-3),295-Math.sin(a)*88+(i*53%9-4),i%3])}
+ for(let j=0;j<8;j++){o.push([118+(j*29%7-3),300+j*17,j%3]);o.push([302+(j*31%7-3),310+j*16,(j+1)%3])}return o})();
+const IVYC=["#5F8760","#86AA78","#A9C48F"];
+const BLOOM=[[58,470,"#D88FA0"],[92,492,"#F0C27A"],[336,478,"#B79AD0"],[368,462,"#D88FA0"],[118,506,"#FFFDF4"],[304,504,"#F0C27A"],[36,500,"#B79AD0"],[392,500,"#FFFDF4"]];
+const DoorGarden=()=>h`<svg className="ob-svg" viewBox="0 0 420 520" aria-hidden="true" focusable="false"><defs><filter id="wc" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="5"/></filter></defs>
+<g filter="url(#wc)"><circle cx="64" cy="150" r="70" fill="#8DAE8A" opacity=".55"/><circle cx="352" cy="120" r="80" fill="#A9C4A0" opacity=".55"/><circle cx="214" cy="96" r="58" fill="#C3D7AE" opacity=".6"/>
+<path d="M30 205 Q210 186 392 205 V505 H30Z" fill="#D8CCB0" stroke="#5a4c3a" strokeWidth="1.3"/><path d="M60 250h70M290 262h80M52 330h60M310 350h74M70 420h50M300 440h70M150 215v26M250 220v22" stroke="#9c8d6e" strokeWidth="1.2" fill="none"/>
+<path d="M122 495V295a88 88 0 0 1 176 0V495Z" fill="#B7A98C" stroke="#4a3d2e" strokeWidth="1.4"/><path d="M138 495V295a72 72 0 0 1 144 0V495Z" fill="#8B5E3C" stroke="#3d2818" strokeWidth="1.6"/>
+<path d="M174 238V495M210 224V495M246 238V495" stroke="#5E3D26" strokeWidth="1.5"/><rect x="138" y="320" width="34" height="9" fill="#3d3a36"/><rect x="138" y="420" width="34" height="9" fill="#3d3a36"/><circle cx="262" cy="398" r="7" fill="#D8B25A" stroke="#6b5636"/><ellipse cx="210" cy="496" rx="62" ry="5" fill="#FBE7A6" opacity=".8"/>
+${IVY.map(([x,y,c],i)=>h`<ellipse key=${i} cx=${x} cy=${y} rx="9" ry="5.5" fill=${IVYC[c]} transform=${"rotate("+(i*47%180)+" "+x+" "+y+")"} stroke="#3f5a3f" strokeWidth=".6"/>`)}
+<path d="M0 520V330C20 300 40 270 22 220 6 190 14 150 40 120L58 140C52 200 70 260 66 330 70 400 60 470 70 520Z" fill="#6E5039" stroke="#3a2a1c" strokeWidth="1.3"/>
+<circle cx="30" cy="130" r="64" fill="#6F9566" opacity=".85"/><circle cx="84" cy="96" r="48" fill="#8DB07A" opacity=".85"/><circle cx="8" cy="204" r="46" fill="#5E8A62" opacity=".8"/>
+<ellipse cx="210" cy="510" rx="230" ry="26" fill="#8FB083"/>
+${BLOOM.map(([x,y,c],i)=>h`<g key=${i}><path d=${"M"+x+" "+(y+22)+"V"+y} stroke="#4f7a4f" strokeWidth="2"/><circle cx=${x} cy=${y} r="8" fill=${c} stroke="#7a5a50" strokeWidth=".8"/><circle cx=${x} cy=${y} r="2.5" fill="#E9B24A"/></g>`)}</g></svg>`;
+
+/* Herjews: khung ghép lớp. Chỉ có ảnh gốc thì chạy chuyển động cứng an toàn; có asset tách lớp (herjews-config.js) thì bật chớp mắt, nghiêng đầu, vỗ cánh, tư thế cầm thư. */
+const HJ_BASE="assets/herjews-owl.png",HJ_DIR="assets/herjews/";
+const OWL_SVG=`<defs><radialGradient id="hs-gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#B9B4F2" stop-opacity=".75"/><stop offset=".6" stop-color="#D9C8F0" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><linearGradient id="hs-bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E4D9F3"/><stop offset="1" stop-color="#F3D2E2"/></linearGradient><linearGradient id="hs-wg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D3C8F0"/><stop offset="1" stop-color="#B9B3E6"/></linearGradient><radialGradient id="hs-ey" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#9BF0F0"/><stop offset="1" stop-color="#2FA9C0"/></radialGradient></defs><ellipse cx="210" cy="118" rx="190" ry="112" fill="url(#hs-gl)"/><g class="hs-sway"><path d="M14 208 Q110 186 214 199 T408 184" fill="none" stroke="#7B4F33" stroke-width="15" stroke-linecap="round"/><path d="M14 204 Q110 183 214 195 T408 180" fill="none" stroke="#A9744F" stroke-width="4" stroke-linecap="round" opacity=".7"/><path d="M60 196 Q40 160 52 128" fill="none" stroke="#7B4F33" stroke-width="7" stroke-linecap="round"/><g fill="#C8D77A" stroke="#7E9A4C" stroke-width=".8"><ellipse cx="52" cy="124" rx="9" ry="5" transform="rotate(-50 52 124)"/><ellipse cx="70" cy="146" rx="9" ry="5" transform="rotate(20 70 146)"/><ellipse cx="356" cy="178" rx="9" ry="5" transform="rotate(-30 356 178)"/><ellipse cx="384" cy="170" rx="9" ry="5" transform="rotate(35 384 170)"/><ellipse cx="38" cy="196" rx="8" ry="4.5" transform="rotate(-20 38 196)"/></g><g class="hs-tail"><path d="M196 170 L186 214 Q210 224 234 214 L224 170Z" fill="#CFC4EC" stroke="#9A8CC8" stroke-width="1"/></g><g class="hs-body"><path d="M168 122 C163 162 176 198 210 200 C244 198 257 162 252 122 C247 88 173 88 168 122Z" fill="url(#hs-bd)" stroke="#B3A3D6" stroke-width="1.2"/><path d="M196 150q4 4 8 0M212 156q4 4 8 0M200 170q4 4 8 0M218 174q4 4 8 0M190 182q4 4 8 0" fill="none" stroke="#C4B3DD" stroke-width="1.2" stroke-linecap="round"/></g><g class="hs-foot hs-pw hs-fr"><path d="M226 193v8" stroke="#8D94A8" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke="#8D94A8" stroke-width="4" stroke-linecap="round"><path d="M226 200q-9 6-13 8"/><path d="M226 200q0 8 0 11"/><path d="M226 200q9 6 13 8"/></g></g><g class="hs-env"><rect x="186" y="154" width="48" height="32" rx="2" fill="#EBDDBE" stroke="#6b5636" stroke-width="1.2"/><path d="M186 154L210 174L234 154" fill="#DCCB9F" stroke="#6b5636" stroke-width="1"/><circle cx="210" cy="172" r="5.5" fill="#A8453A" stroke="#7a2c24" stroke-width=".8"/></g><g class="hs-foot hs-pw hs-fl"><path d="M192 190v8" stroke="#8D94A8" stroke-width="5" stroke-linecap="round"/><g fill="none" stroke="#8D94A8" stroke-width="4" stroke-linecap="round"><path class="hs-t1 hs-pw" d="M192 197q-9 6-13 8"/><path class="hs-t2" d="M192 197q0 8 0 11"/><path class="hs-t3 hs-pw" d="M192 197q9 6 13 8"/></g></g><g class="hs-wl hs-pw"><g class="hs-wi" style="transform-origin:182px 114px"><path d="M174 110C158 140 162 178 184 198C196 172 200 138 192 110Z" fill="url(#hs-wg)" stroke="#8F80C4" stroke-width="1.2"/><path d="M176 140q6 18 12 30M170 150q5 14 10 24" fill="none" stroke="#9A8CCB" stroke-width="1" opacity=".7"/></g></g><g class="hs-wr hs-pw"><g class="hs-wi" style="transform-origin:238px 114px;animation-delay:-2.1s"><path d="M246 110C262 140 258 178 236 198C224 172 220 138 228 110Z" fill="url(#hs-wg)" stroke="#8F80C4" stroke-width="1.2"/><path d="M244 140q-6 18-12 30M250 150q-5 14-10 24" fill="none" stroke="#9A8CCB" stroke-width="1" opacity=".7"/></g></g><g class="hs-head hs-pw"><g class="hs-hd-i"><ellipse cx="210" cy="80" rx="42" ry="36" fill="#EFE5F6" stroke="#B9A8DA" stroke-width="1.2"/><path d="M210 114C184 120 160 96 174 72C184 56 204 62 210 76C216 62 236 56 246 72C260 96 236 120 210 114Z" fill="#fff" stroke="#CDBDE6" stroke-width="1.2"/><path d="M176 64q6-10 16-8M244 64q-6-10-16-8" fill="none" stroke="#E8B9CF" stroke-width="2" stroke-linecap="round"/><g class="hs-eyes"><circle cx="193" cy="86" r="11.5" fill="#EBDDF3"/><circle cx="227" cy="86" r="11.5" fill="#EBDDF3"/><circle cx="193" cy="86" r="8.5" fill="url(#hs-ey)"/><circle cx="227" cy="86" r="8.5" fill="url(#hs-ey)"/><circle cx="194" cy="87" r="4" fill="#1F3B4D"/><circle cx="228" cy="87" r="4" fill="#1F3B4D"/><circle cx="191.5" cy="83.5" r="2" fill="#fff"/><circle cx="225.5" cy="83.5" r="2" fill="#fff"/></g><path class="hs-lids" d="M183 88q10 6 20 0M217 88q10 6 20 0" fill="none" stroke="#5B4A7A" stroke-width="2" stroke-linecap="round"/><path d="M205 97h10l-5 11z" fill="#3F6FA6" stroke="#2B4F7C" stroke-width=".8" stroke-linejoin="round"/></g></g></g>`;
+/* Herjews SVG tạm: các bộ phận tách rời (đầu, mắt, cánh, đuôi, thân, chân), lấy ý tưởng từ tranh gốc. Thay bằng bản họa sĩ qua herjews-config.js. */
+function OwlSVG({pose}){const d=useRef((4.2+Math.random()*3).toFixed(1)).current;
+ return h`<svg className=${"hs hj-svg"+(pose?" hs-"+pose:"")} style=${{"--bd":d+"s"}} viewBox="0 0 420 250" role="img" aria-label="Cú mèo Herjews" dangerouslySetInnerHTML=${{__html:OWL_SVG}}/>`}
+function MascotSlot({pose,children}){
+ const M=window.SB_HERJEWS||{},L=M.layers||[],P=M.poses||{},layered=L.length>0,[ok,setOk]=useState(true),[bl,setBl]=useState(false);
+ useEffect(()=>{if(!layered||reduceMotion())return;let t,t2;const loop=()=>{t=setTimeout(()=>{setBl(true);t2=setTimeout(()=>setBl(false),130);loop()},3000+Math.random()*4200)};loop();return()=>{clearTimeout(t);clearTimeout(t2)}},[layered]);
+ const posed=!!(pose&&P[pose]);
+ return h`<div className=${"ob-owl hj"+(bl?" hj-blink":"")+(posed?" hj-posed":"")}><div className="ob-crop">
+  ${ok?(layered?h`<div className="hj-stack">${L.map(l=>h`<img key=${l.id} className=${"hj-l hj-"+(l.role||"static")} style=${{transformOrigin:l.pivot||"50% 50%"}} src=${HJ_DIR+l.src} alt="" aria-hidden="true"/>`)}</div>`:(M.svg===false?h`<img className="hj-base" src=${HJ_BASE} alt="Cú mèo Herjews" onError=${()=>setOk(false)}/>`:h`<${OwlSVG} pose=${pose}/>`)):h`<div className="ob-owlfb">Chỗ đặt ảnh cú Herjews<br/>assets/herjews-owl.png</div>`}
+  ${Object.keys(P).map(k=>h`<img key=${k} className=${"hj-pose"+(pose===k?" on":"")} src=${HJ_DIR+P[k]} alt="" aria-hidden="true"/>`)}</div>${children}</div>`}
+const Byline=()=>h`<div className="ob-by"><span>Ký giả </span><b>Helwen Eirian</b></div>`;
+const Brand=()=>h`<div className="brand"><span className="seal" aria-hidden="true">花</span>Still & Bloom<small>PERSONAL JOURNAL</small></div>`;
+
+/* ----- Đăng nhập · Đăng ký · Quên mật khẩu · Đặt mật khẩu mới ----- */
+function Auth({sb,rec,onRecDone}){
+ const [mode,setMode]=useState(rec?"rec":"in"),[em,setEm]=useState(""),[pw,setPw]=useState(""),[pw2,setPw2]=useState(""),[show,setShow]=useState(false),[msg,setMsg]=useState(""),[ok,setOk]=useState(""),[busy,setBusy]=useState(false);
+ useEffect(()=>{if(rec)setMode("rec")},[rec]);
+ const sw=m=>{setMode(m);setMsg("");setOk("");setPw2("")};
+ const submit=async e=>{e.preventDefault();setMsg("");setOk("");const mail=em.trim();
+  if(mode!=="rec"&&!/^\S+@\S+\.\S+$/.test(mail))return setMsg("Email không hợp lệ.");
+  if(mode==="forgot"){setBusy(true);let r;try{r=await sb.auth.resetPasswordForEmail(mail,{redirectTo:location.origin+location.pathname})}catch(x){r={error:x}}setBusy(false);
+   return r.error?setMsg(authMsg(errTxt(r.error))):setOk("Nếu email đã đăng ký, bạn sẽ nhận được liên kết đặt lại mật khẩu.")}
+  if(pw.length<8)return setMsg("Mật khẩu cần ít nhất 8 ký tự.");
+  if(mode!=="in"&&pw!==pw2)return setMsg("Hai mật khẩu chưa khớp.");
+  setBusy(true);let r;
+  try{if(mode==="rec")r=await sb.auth.updateUser({password:pw});else if(mode==="up")r=await sb.auth.signUp({email:mail,password:pw});else r=await sb.auth.signInWithPassword({email:mail,password:pw})}catch(x){r={error:x}}
+  setBusy(false);if(r.error)return setMsg(authMsg(errTxt(r.error)));
+  if(mode==="rec")return onRecDone();
+  if(mode==="up"&&!(r.data&&r.data.session)){sw("in");setOk("Đã gửi email xác nhận. Hãy xác nhận rồi quay lại đăng nhập.")}};
+ const T={in:"Đăng nhập",up:"Đăng ký",forgot:"Quên mật khẩu",rec:"Đặt mật khẩu mới"}[mode];
+ const pwField=(id,val,set,label,auto)=>h`<div className="field"><label htmlFor=${id}>${label}</label><div className="ob-pw"><input id=${id} type=${show?"text":"password"} autoComplete=${auto} value=${val} onInput=${e=>set(e.target.value)} required/>${id==="ob-pw"&&h`<button type="button" aria-pressed=${show} aria-label=${show?"Ẩn mật khẩu":"Hiện mật khẩu"} onClick=${()=>setShow(!show)}>${show?"Ẩn":"Hiện"}</button>`}</div></div>`;
+ return h`<div className="ob"><div className="ob-in ob-auth"><${Byline}/>
+  <div className="ob-art"><${DoorGarden}/><${MascotSlot}/></div>
+  <form className="ob-board" onSubmit=${submit} noValidate><${Brand}/><h2>${T}</h2>
+   ${mode!=="rec"&&h`<div className="field"><label htmlFor="ob-em">Email</label><input id="ob-em" type="email" autoComplete="email" value=${em} onInput=${e=>setEm(e.target.value)} required/></div>`}
+   ${mode!=="forgot"&&pwField("ob-pw",pw,setPw,mode==="in"?"Mật khẩu":"Mật khẩu (từ 8 ký tự)",mode==="in"?"current-password":"new-password")}
+   ${(mode==="up"||mode==="rec")&&pwField("ob-pw2",pw2,setPw2,"Nhập lại mật khẩu","new-password")}
+   <div role="alert" aria-live="polite">${msg&&h`<p className="ob-err">${msg}</p>`}${ok&&h`<p className="ob-ok">${ok}</p>`}</div>
+   <div className="acts" style=${{marginTop:6}}><button className="btn" type="submit" disabled=${busy}>${busy?"Đang xử lý...":mode==="forgot"?"Gửi liên kết":mode==="rec"?"Lưu mật khẩu":T}</button></div>
+   <div className="ob-sw">${mode==="in"?h`<button type="button" className="lk" onClick=${()=>sw("forgot")}>Quên mật khẩu?</button><button type="button" className="lk" onClick=${()=>sw("up")}>Chưa có tài khoản? Đăng ký</button>`:mode==="rec"?"":h`<button type="button" className="lk" onClick=${()=>sw("in")}>${mode==="up"?"Đã có tài khoản? Đăng nhập":"Quay lại đăng nhập"}</button>`}</div>
+  </form></div></div>`}
+
+/* ----- Bước 1: cánh cửa mở ----- */
+function DoorOpen({onDone}){
+ useEffect(()=>{const t=setTimeout(onDone,reduceMotion()?250:3200);return()=>clearTimeout(t)},[]);
+ return h`<div className="ob" role="status" aria-label="Cánh cửa đang mở"><div className="ob-door"><div className="dr"><div className="dr-leaf dr-l"></div><div className="dr-leaf dr-r"></div></div><div className="dr-glow" onAnimationEnd=${onDone}></div></div></div>`}
+
+/* ----- Bước 2: tên người chăm vườn ----- */
+function NameStep({save}){
+ const [v,setV]=useState(""),[e,setE]=useState(""),[b,setB]=useState(false);
+ const go=async ev=>{ev.preventDefault();const n=cleanName(v),er=nameErr(n,40,"Tên");if(er)return setE(er);setE("");setB(true);
+  try{await save({display_name:n})}catch(x){setE("Chưa lưu được: "+errTxt(x));setB(false)}};
+ return h`<div className="ob"><div className="ob-in"><form className="ob-card" onSubmit=${go} noValidate><h2>Người chăm vườn tên là...?</h2>
+  <div className="field"><label htmlFor="ob-dn">Tên hiển thị hoặc biệt danh</label><input id="ob-dn" autoFocus maxLength="40" autoComplete="nickname" value=${v} onInput=${x=>setV(x.target.value)}/><span className="ob-hint">Không cần là họ tên thật.</span></div>
+  <div role="alert" aria-live="polite">${e&&h`<p className="ob-err">${e}</p>`}</div>
+  <div className="acts"><button className="btn" type="submit" disabled=${b}>${b?"Đang lưu...":"Xác nhận"}</button></div></form></div></div>`}
+
+/* ----- Bước 3–4: cú mèo mang thư, nhận thư, mở thư ----- */
+function Deliver({p,save,onOpened}){
+ const got=p.letter_received,[ph,setPh]=useState("idle"),[b,setB]=useState(false),[e,setE]=useState(""),[rel,setRel]=useState(false),T=useRef([]);
+ useEffect(()=>()=>T.current.forEach(clearTimeout),[]);
+ const wait=(f,ms)=>T.current.push(setTimeout(f,reduceMotion()?40:ms));
+ const receive=async()=>{setB(true);setE("");try{await save({letter_received:true});setRel(true);wait(()=>setRel(false),1700)}catch(x){setE("Chưa nhận được thư: "+errTxt(x))}setB(false)};
+ const open=()=>{setPh("seal");wait(()=>setPh("flap"),700);wait(()=>setPh("paper"),1500);wait(onOpened,2700)};
+ return h`<div className="ob"><div className="ob-in">
+  <div className=${"ob-deliv"+(got?" got":"")}><${MascotSlot} pose=${!got?"hold":rel?"release":null}/>
+   <div className=${"env "+ph} aria-hidden="true"><div className="env-back"></div><div className="env-sheet"><i></i><i></i><i></i><i></i></div><div className="env-front"></div><div className="env-flap"></div><div className="env-seal">✿</div></div></div>
+  <p className="ob-say" role="status" aria-live="polite">${got?"":"Bạn có một lá thư kỳ lạ."}</p>
+  <div role="alert" aria-live="polite">${e&&h`<p className="ob-err">${e}</p>`}</div>
+  ${!got&&h`<button className="btn" disabled=${b} onClick=${receive}>${b?"Đang nhận...":"Nhận thư"}</button>`}
+  ${got&&ph==="idle"&&h`<button className="btn" autoFocus onClick=${open}>Mở thư</button>`}
+ </div></div>`}
+
+/* ----- Nội dung thư: lấy từ letter-content.js, tách khỏi logic ----- */
+function LetterPaper({onShown}){
+ const L=window.SB_LETTER||{},empty=!(L.paragraphs&&L.paragraphs.length),fired=useRef(false);
+ const fire=()=>{if(fired.current)return;fired.current=true;onShown&&onShown()};
+ useEffect(()=>{const t=setTimeout(fire,reduceMotion()?30:1400);return()=>clearTimeout(t)},[]);
+ return h`<article className="ob-paper" aria-label="Lá thư" onAnimationEnd=${fire}>
+  ${empty?h`<p className="ob-draft">[BẢN NHÁP · CHƯA CÓ NỘI DUNG THƯ] Chỉ dùng để kiểm tra bố cục. Điền nội dung trong letter-content.js.</p>${[92,100,84,97,60,100,88,70].map((w,i)=>h`<span key=${i} className="ob-ph" style=${{width:w+"%"}}></span>`)}`
+  :h`${L.title&&h`<h3>${L.title}</h3>`}${L.paragraphs.map((t,i)=>h`<p key=${i}>${t}</p>`)}${L.signature&&h`<p className="ob-sign">${L.signature}</p>`}`}</article>`}
+
+/* ----- Bước 5: thư đã mở + đặt tên khu rừng trên cùng một màn hình ----- */
+function ReadAndName({p,save}){
+ const [v,setV]=useState(p.forest_name||""),[e,setE]=useState(""),[b,setB]=useState(false),[oe,setOe]=useState(""),op=useRef(false);
+ const shown=()=>{if(p.letter_opened||op.current)return;op.current=true;setOe("");save({letter_opened:true}).catch(x=>{op.current=false;setOe("Chưa ghi nhận được việc mở thư: "+errTxt(x))})};
+ const go=async ev=>{ev.preventDefault();const n=cleanName(v),er=nameErr(n,60,"Tên khu rừng");if(er)return setE(er);setE("");setB(true);
+  try{await save({forest_name:n})}catch(x){setE("Chưa lưu được: "+errTxt(x))}setB(false)};
+ return h`<div className="ob"><div className="ob-in"><div className="ob-split">
+  <div><${LetterPaper} onShown=${shown}/>${oe&&h`<p className="ob-err" role="alert">${oe} <button className="lk" onClick=${()=>{op.current=false;shown()}}>Thử lại</button></p>`}</div>
+  <form className="ob-card" onSubmit=${go} noValidate><h2>Khu rừng này tên là...?</h2>
+   <div className="field"><label htmlFor="ob-fn">Tên khu rừng</label><input id="ob-fn" maxLength="60" value=${v} onInput=${x=>setV(x.target.value)}/></div>
+   <div role="alert" aria-live="polite">${e&&h`<p className="ob-err">${e}</p>`}</div>
+   <div className="acts"><button className="btn" type="submit" disabled=${b}>${b?"Đang lưu...":"Lưu tên khu rừng"}</button></div></form></div></div></div>`}
+
+function Greeting({name,onDone}){
+ useEffect(()=>{const t=setTimeout(onDone,reduceMotion()?900:2400);return()=>clearTimeout(t)},[]);
+ return h`<div className="ob"><div className="ob-greet" role="status"><h1>Xin chào, ${name}!</h1></div></div>`}
+
+/* ----- Điều phối: trạng thái luôn đọc từ Supabase ----- */
+function Onboarding({sb,me}){
+ const [p,setP]=useState(null),[err,setErr]=useState(null),[tick,setTick]=useState(0),[door,setDoor]=useState(false),[reading,setReading]=useState(false),[fs,setFs]=useState("idle"),[cerr,setCerr]=useState(""),q=useRef(Promise.resolve());
+ useEffect(()=>{let dead=false;PF.load(sb,me).then(r=>{if(dead)return;setP(r);setDoor(!r.display_name&&!r.letter_received)}).catch(x=>{if(!dead)setErr(x)});return()=>{dead=true}},[tick]);
+ /* Các lần lưu chạy lần lượt (hàng đợi): mỗi lần đọc server, gộp, ghi, rồi mới cập nhật giao diện. Lỗi thì giữ nguyên trạng thái hiện tại. */
+ const save=patch=>{const run=async()=>{const r=await PF.save(sb,me,patch);setP(r);return r};const pr=q.current.then(run);q.current=pr.catch(()=>{});return pr};
+ /* onboarding_completed = letter_opened && forest_name đã lưu */
+ useEffect(()=>{if(fs!=="idle"||!p||p.onboarding_completed||!(p.display_name&&p.letter_opened&&p.forest_name))return;
+  setFs("saving");save({onboarding_completed:true}).then(()=>setFs("greet")).catch(x=>{setCerr("Chưa hoàn tất được: "+errTxt(x));setFs("err")})},[p,fs]);
+ if(err){const missing=err.code==="42P01"||err.code==="PGRST205"||/profiles/.test(errTxt(err));
+  return h`<div className="ob"><div className="ob-in"><div className="ob-card"><h2>Chưa tải được hồ sơ</h2><p className="ob-err">${errTxt(err)}</p>${missing&&h`<p>Có vẻ bảng <b>profiles</b> chưa tồn tại. Hãy chạy tệp <b>migration_onboarding.sql</b> trong Supabase SQL Editor.</p>`}<div className="acts"><button className="btn" onClick=${()=>{setErr(null);setTick(t=>t+1)}}>Thử lại</button></div></div></div></div>`}
+ if(!p)return h`<div className="ob"><div className="ob-greet" role="status"><p className="ob-say">Đang tải...</p></div></div>`;
+ if(fs==="saving")return h`<div className="ob"><div className="ob-greet" role="status"><p className="ob-say">Đang hoàn tất...</p></div></div>`;
+ if(fs==="greet")return h`<${Greeting} name=${p.display_name} onDone=${()=>setFs("done")}/>`;
+ if(p.onboarding_completed&&fs!=="err")return h`<${App}/>`;
+ if(fs==="err")return h`<div className="ob"><div className="ob-in"><div className="ob-card"><p className="ob-err" role="alert">${cerr}</p><div className="acts"><button className="btn" onClick=${()=>{setCerr("");setFs("idle")}}>Thử lại</button></div></div></div></div>`;
+ if(!p.display_name)return door?h`<${DoorOpen} onDone=${()=>setDoor(false)}/>`:h`<${NameStep} save=${save}/>`;
+ if(p.letter_opened||reading)return h`<${ReadAndName} p=${p} save=${save}/>`;
+ return h`<${Deliver} p=${p} save=${save} onOpened=${()=>setReading(true)}/>`}
+
 function Gate(){
- const [s,setS]=useState(undefined),[em,setEm]=useState(""),[pw,setPw]=useState(""),[msg,setMsg]=useState(""),[busy,setBusy]=useState(false),sb=window.__sb;
- useEffect(()=>{if(!sb)return;sb.auth.getSession().then(({data})=>setS(data.session));const {data:l}=sb.auth.onAuthStateChange((_e,x)=>setS(x));return()=>l.subscription.unsubscribe()},[]);
+ const [s,setS]=useState(undefined),[rec,setRec]=useState(false),sb=window.__sb;
+ useEffect(()=>{if(!sb)return;sb.auth.getSession().then(({data})=>setS(data.session));const {data:l}=sb.auth.onAuthStateChange((ev,x)=>{if(ev==="PASSWORD_RECOVERY")setRec(true);setS(x)});return()=>l.subscription.unsubscribe()},[]);
  if(!sb)return h`<div className="main"><div className="card"><h3>Chưa cấu hình Supabase</h3><p>Mở tệp <b>config.js</b> và điền SUPABASE_URL cùng anon key theo README.</p></div></div>`;
  if(s===undefined)return h`<div className="main"><div className="card"><${Empty} t="Đang tải..."/></div></div>`;
- if(s)return h`<div><button className="btn s" style=${{position:"fixed",top:"calc(10px + env(safe-area-inset-top,0px))",right:10,zIndex:40}} onClick=${()=>sb.auth.signOut()}>Đăng xuất</button><${App} key=${s.user.id}/></div>`;
- const go=async up=>{setMsg("");if(!/^\S+@\S+\.\S+$/.test(em))return setMsg("Email không hợp lệ.");if(pw.length<8)return setMsg("Mật khẩu cần ít nhất 8 ký tự.");
-  setBusy(true);const r=up?await sb.auth.signUp({email:em,password:pw}):await sb.auth.signInWithPassword({email:em,password:pw});setBusy(false);
-  if(r.error)setMsg(r.error.message);else if(up&&!r.data.session)setMsg("Đã gửi email xác nhận. Hãy xác nhận rồi quay lại đăng nhập.")};
- return h`<div className="main" style=${{maxWidth:420,paddingTop:"10vh"}}><div className="card"><div className="brand" style=${{padding:0,marginBottom:14}}><span className="seal" aria-hidden="true">花</span>Still & Bloom<small>PERSONAL JOURNAL</small></div>
-  <div className="field"><label htmlFor="em">Email</label><input id="em" type="email" autoComplete="email" value=${em} onInput=${e=>setEm(e.target.value)}/></div>
-  <div className="field"><label htmlFor="pw">Mật khẩu (từ 8 ký tự)</label><input id="pw" type="password" autoComplete="current-password" value=${pw} onInput=${e=>setPw(e.target.value)} onKeyDown=${e=>e.key==="Enter"&&go(false)}/></div>
-  ${msg&&h`<p role="alert" className="bad">${msg}</p>`}
-  <div className="acts"><button className="btn s" disabled=${busy} onClick=${()=>go(true)}>Đăng ký</button><button className="btn" disabled=${busy} onClick=${()=>go(false)}>Đăng nhập</button></div></div></div>`}
+ if(!s||rec)return h`<${Auth} sb=${sb} rec=${rec} onRecDone=${()=>setRec(false)}/>`;
+ return h`<div><button className="btn s" style=${{position:"fixed",top:"calc(10px + env(safe-area-inset-top,0px))",right:10,zIndex:40}} onClick=${()=>sb.auth.signOut()}>Đăng xuất</button><${Onboarding} key=${s.user.id} sb=${sb} me=${s.user.id}/></div>`}
 ReactDOM.createRoot(document.getElementById("root")).render(h`<${Gate}/>`);
 </script>
 </body>

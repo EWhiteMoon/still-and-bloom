@@ -310,6 +310,11 @@ input,select,textarea{border-radius:var(--radius-md)}.pill,.chip,.tag{border-rad
 .up-d{width:76px}.up-d b{font-size:22px;letter-spacing:.2px}.up-d small{display:block;line-height:1.25}.up-y{color:var(--muted)}
 .up.nx{background:var(--hover);box-shadow:inset 3px 0 0 var(--accent)}.up-n{display:block;color:var(--muted)}.upc{max-height:560px;overflow:auto}
 @media(prefers-reduced-motion:reduce){.calbg-i.in,.td-sw{animation:none}}
+/* đếm ngược D-N */
+.cdn{margin-left:auto;font:700 20px/1 var(--f-body);color:var(--red);letter-spacing:.3px;white-space:nowrap;min-width:58px;text-align:right;font-variant-numeric:tabular-nums}
+.cdn.now{background:var(--red);color:var(--bg);padding:5px 12px;border-radius:9999px;font-size:15px;min-width:0}
+.cdn.sm{font-size:13px;margin-left:8px;min-width:0}.cdn.sm.now{padding:2px 8px;font-size:12px}
+.ae .cdn{margin-left:0}@media(max-width:680px){.up{flex-wrap:wrap}.cdn{font-size:17px}}
 /* ===== Đăng nhập · Đăng ký · Onboarding (phạm vi .ob) ===== */
 .ob{--bg:#F8F1E1;--paper:#FEFBF4;--navy:#2E2016;--text:#33261A;--muted:#5B4B3B;--line:#E4D6B8;--soft:#F0E6CF;--red:#8A2E45;--gold:#BB9054;--blue:#2F7088;--primary:#2A7562;--on-primary:#FEFBF4;--accent:#C23B88;color:var(--text);color-scheme:light;position:fixed;inset:0;z-index:10;overflow:auto;
 background:radial-gradient(ellipse at 18% 8%,rgba(255,232,178,.7),transparent 55%),radial-gradient(ellipse at 88% 28%,rgba(214,166,190,.38),transparent 55%),radial-gradient(ellipse at 6% 96%,rgba(205,180,221,.45),transparent 55%),linear-gradient(180deg,#CFE2E6 0%,#E6EACF 42%,#CFDA9E 74%,#ADC07C 100%)}
@@ -874,6 +879,9 @@ const onCol=c=>{const x=(c||"#888888").replace("#","");const v=[0,2,4].map(i=>pa
 function findEvents(list,q){const t=nrm(q).split(/\s+/).filter(Boolean);if(!t.length)return [];
  return list.map(e=>{const nm=nrm(e.name),rest=nrm((e.note||"")+" "+(e.loc||"")+" "+(e.cal||""));let sc=0;
   for(const w of t){if(nm.includes(w))sc+=nm.startsWith(w)?3:2;else if(rest.includes(w))sc+=1;else return null}return [sc,e]}).filter(Boolean).sort((a,b)=>b[0]-a[0]||a[1].date.localeCompare(b[1].date)).map(x=>x[1])}
+/* Đếm ngược ngày sự kiện (D-18, D-Day, D+3) tính theo ngày địa phương, không qua múi giờ */
+const daysTo=ds=>{const a=ds.split("-").map(Number),b=today().split("-").map(Number);return Math.round((Date.UTC(a[0],a[1]-1,a[2])-Date.UTC(b[0],b[1]-1,b[2]))/864e5)};
+const Cd=({d,s})=>{const n=daysTo(d);return h`<span className=${"cdn"+(n===0?" now":"")+(s?" sm":"")} title=${n===0?"Hôm nay":n>0?"Còn "+n+" ngày":"Đã qua "+(-n)+" ngày"}>${n===0?"D-Day":n>0?"D-"+n:"D+"+(-n)}</span>`};
 const CalTag=({n,c})=>h`<span className="tag" style=${{background:c,color:onCol(c)}}>${n||"Chưa phân loại"}</span>`;
 function EventSearch({events,color,onPick}){
  const [v,setV]=useState(""),[q,setQ]=useState(""),[open,setOpen]=useState(false),ref=useRef(null);
@@ -888,7 +896,7 @@ function DayPanel({ds,list,color,lunarTxt,holi,onClose,onAdd,onEdit,onDelete}){
  useEffect(()=>{const k=e=>{if(e.key==="Escape")onClose()};window.addEventListener("keydown",k);ref.current&&ref.current.focus();return()=>window.removeEventListener("keydown",k)},[]);
  return h`<div className="shade" onClick=${onClose}><div className="dp" role="dialog" aria-modal="true" aria-label=${"Chi tiết ngày "+ds} tabIndex="-1" ref=${ref} onClick=${e=>e.stopPropagation()}>
   <button className="dp-x" aria-label="Đóng" onClick=${onClose}>×</button>
-  <div className="dp-hd"><small>${wdOf(ds)}${td?" · Hôm nay":""}</small><h3>${fmtD(ds)}</h3><small>${lunarTxt(ds)}${holi?" · "+holi:""}</small></div>
+  <div className="dp-hd"><small>${wdOf(ds)}${td?" · Hôm nay":""} <${Cd} d=${ds} s=${1}/></small><h3>${fmtD(ds)}</h3><small>${lunarTxt(ds)}${holi?" · "+holi:""}</small></div>
   <div className="dp-bd">${list.length?list.map(e=>h`<div className="dp-ev" key=${e.id} style=${{"--c":color(e.cal)}}><button className="dp-main" aria-expanded=${open===e.id} onClick=${()=>setOpen(open===e.id?null:e.id)}><span className="gr"><b>${e.name}</b><small>${e.time?e.time+(e.etime?"–"+e.etime:""):"Cả ngày"}${e.end&&e.end!==e.date?" · đến "+fmtD(e.end):""}${e.loc?" · "+e.loc:""}</small></span><${CalTag} n=${e.cal} c=${color(e.cal)}/></button>
    ${open===e.id&&h`<div className="dp-dt">${e.loc&&h`<p>📍 ${e.loc}</p>`}${e.note&&h`<p>${e.note}</p>`}${e.rep&&e.rep!=="Không"&&h`<p><small>Lặp lại: ${e.rep}</small></p>`}${e.remind&&e.remind!=="Không"&&h`<p><small>Nhắc trước: ${e.remind}</small></p>`}${!e.loc&&!e.note&&h`<p><small>Chưa có mô tả.</small></p>`}</div>`}
    <div className="dp-ac"><button className="btn s" onClick=${()=>onEdit(e)}>Sửa</button><button className="btn d" onClick=${()=>onDelete(e)}>Xóa</button></div></div>`)
@@ -948,17 +956,30 @@ const sceneCache={};
 const sceneUri=m=>{const i=Math.max(0,Math.min(11,Number(String(m).slice(5,7))-1));return sceneCache[i]||(sceneCache[i]="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(sceneSvg(i)))};
 /* ===== Hình nền lịch: hiển thị, ảnh cá nhân (Supabase Storage), tùy chỉnh ===== */
 const BGK="calendar-bg",BGD={mode:"default",o:.4,b:0,v:.5,all:{p:"",x:50,y:50},months:{}};
+/* Ảnh nền cá nhân: lưu bản sao trong IndexedDB của thiết bị để lần sau hiện ngay, không cần hỏi lại máy chủ */
+const BGIDB={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{const q=indexedDB.open("sb-bg",1);q.onupgradeneeded=()=>q.result.createObjectStore("i");q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}))},
+ async get(k){try{const db=await this.open();return await new Promise(r=>{const q=db.transaction("i").objectStore("i").get(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})}catch(e){return null}},
+ async put(k,v){try{const db=await this.open();db.transaction("i","readwrite").objectStore("i").put(v,k)}catch(e){}}};
+const bgBlobUrl=new Map(),imgReady=new Map();
+async function bgImage(path){if(bgBlobUrl.has(path))return bgBlobUrl.get(path);let b=await BGIDB.get(path);
+ if(!b){const u=await bgUrl(path),r=await fetch(u);if(!r.ok)throw new Error("Không tải được ảnh nền");b=await r.blob();BGIDB.put(path,b)}
+ const url=URL.createObjectURL(b);bgBlobUrl.set(path,url);return url}
+const preloadImg=src=>imgReady.get(src)||(imgReady.set(src,new Promise(res=>{const i=new Image();i.onload=()=>res(true);i.onerror=()=>res(false);i.src=src})),imgReady.get(src));
+/* u: null = đang tải, false = lỗi, chuỗi = sẵn sàng. Trả về null khi cần chờ ảnh riêng để KHÔNG nháy hình mặc định */
+const bgSrc=(r,u,month)=>r&&r.p?(u===null?null:u===false?sceneUri(month):u):sceneUri(month);
 const signedCache=new Map();
 async function bgUrl(path){const c=signedCache.get(path);if(c&&c.t>Date.now())return c.u;const {data,error}=await window.__sb.storage.from(BGK).createSignedUrl(path,3600);if(error||!data)throw error||new Error("no url");signedCache.set(path,{u:data.signedUrl,t:Date.now()+3000000});return data.signedUrl}
-function useSignedUrl(path){const [u,setU]=useState(null);useEffect(()=>{let dead=false;setU(null);if(path)bgUrl(path).then(x=>{if(!dead)setU(x)}).catch(()=>{});return()=>{dead=true}},[path]);return u}
+function useSignedUrl(path){const [u,setU]=useState(null);useEffect(()=>{let dead=false;setU(null);if(path)bgImage(path).then(x=>{if(!dead)setU(x)}).catch(()=>{if(!dead)setU(false)});return()=>{dead=true}},[path]);return u}
 const resolveBg=(month,bg)=>{bg=bg||{};if(bg.mode==="all"&&bg.all&&bg.all.p)return bg.all;if(bg.mode==="month"&&bg.months&&bg.months[month]&&bg.months[month].p)return bg.months[month];return null};
 async function resizeImg(file,max){max=max||1600;const im=await new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);res(i)};i.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("Không đọc được ảnh, tệp có thể bị hỏng"))};i.src=u});
  const k=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.max(1,Math.round(im.width*k));c.height=Math.max(1,Math.round(im.height*k));const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);
  return new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("Không xử lý được ảnh")),"image/jpeg",.85))}
 const BgLayers=({layers,o,b,v})=>h`<div className="calbg" aria-hidden="true">${layers.map((l,i)=>h`<div key=${l.k} className=${"calbg-i"+(i===layers.length-1?" in":"")} style=${{backgroundImage:'url("'+l.src+'")',backgroundPosition:l.x+"% "+l.y+"%",opacity:o,filter:b?"blur("+b+"px)":"none"}}/>`)}<div className="calbg-v" style=${{opacity:v}}/></div>`;
 function CalBg({month,bg}){
- const B={...BGD,...(bg||{})},r=resolveBg(month,B),u=useSignedUrl(r&&r.p),src=(r&&r.p&&u)||sceneUri(month),x=r?r.x:50,y=r?r.y:50,[ls,setLs]=useState([]);
- useEffect(()=>{const k=src+"|"+x+"|"+y;setLs(l=>l.length&&l[l.length-1].k===k?l:[...l,{k,src,x,y}].slice(-2));const t=setTimeout(()=>setLs(l=>l.slice(-1)),800);return()=>clearTimeout(t)},[src,x,y]);
+ const B={...BGD,...(bg||{})},r=resolveBg(month,B),u=useSignedUrl(r&&r.p),src=bgSrc(r,u,month),x=r?r.x:50,y=r?r.y:50,[ls,setLs]=useState([]);
+ useEffect(()=>{if(!src)return;let dead=false;const k=src+"|"+x+"|"+y;let t;
+  preloadImg(src).then(ok=>{if(dead)return;const s2=ok?src:sceneUri(month),k2=s2+"|"+x+"|"+y;setLs(l=>l.length&&l[l.length-1].k===k2?l:[...l,{k:k2,src:s2,x,y}].slice(-2));t=setTimeout(()=>setLs(l=>l.slice(-1)),800)});
+  return()=>{dead=true;clearTimeout(t)}},[src,x,y]);
  return h`<${BgLayers} layers=${ls} o=${B.o} b=${B.b} v=${B.v}/>`}
 function BgEditor({bg,month,onSave,onReset,onClose}){
  const B={...BGD,...(bg||{}),all:{...BGD.all,...((bg||{}).all||{})},months:{...((bg||{}).months||{})}};
@@ -1003,6 +1024,7 @@ function App(){
  const T=fn=>{dirty.current=true;setS(s=>({...s,tx:fn(s.tx).sort((a,b)=>b.date.localeCompare(a.date))}))};
  const D=(date,fn)=>{dirty.current=true;setS(s=>({...s,days:{...s.days,[date]:fn(s.days[date]||{t:[],h:{},r:{}})}}))};
  const confirm=(msg,fn)=>setAsk({msg,fn});
+ useEffect(()=>{const b=core.calBg||{};[(b.all||{}).p,...Object.values(b.months||{}).map(m=>m.p)].filter(Boolean).forEach(p=>{bgImage(p).then(preloadImg).catch(()=>{})})},[JSON.stringify((core.calBg||{}).all||{})+JSON.stringify(Object.values((core.calBg||{}).months||{}).map(m=>m.p))]);
 
  /* tải + đồng bộ thời gian thực */
  useEffect(()=>{let un=null,dead=false,to=null;
@@ -1060,7 +1082,7 @@ function App(){
    const tm=addD(td,1),gn=d=>d===td?"Hôm nay":d===tm?"Ngày mai":d<=addD(td,7)?"Trong 7 ngày tới":d.slice(0,7)===td.slice(0,7)?"Còn lại trong tháng này":"Tháng "+Number(d.slice(5,7))+"/"+d.slice(0,4);
    let cur="";
    return h`<div><${Head} t="Lịch & Kế hoạch" s="Tất cả sự kiện sắp tới, theo thứ tự thời gian."/>${segTabs()}${chips()}
-    <div className="card">${occ.length?occ.slice(0,evN).map(([d,e])=>{const g=gn(d),first=g!==cur;cur=g;return h`<div key=${e.id+d}>${first&&h`<h4 className="ae-g">${g}</h4>`}<div className="li c ae" onClick=${()=>goDay(d)}><div className="ae-d"><b>${Number(d.slice(8))}</b><small>${wdS(d)}</small></div><div className="gr"><b>${e.name}</b><small>${e.time?e.time+(e.etime?"–"+e.etime:""):"Cả ngày"}${e.loc?" · "+e.loc:""}${e.note?" · "+String(e.note).slice(0,60):""}</small></div><${CalTag} n=${e.cal} c=${calColor(e.cal)}/><div className="ae-a"><button className="btn s" onClick=${x=>{x.stopPropagation();setModal({k:"ev",d:e})}}>Sửa</button><button className="btn d" onClick=${x=>{x.stopPropagation();delEv(e)}}>Xóa</button></div></div></div>`}):h`<${Empty} t="Chưa có sự kiện sắp tới"/>`}
+    <div className="card">${occ.length?occ.slice(0,evN).map(([d,e])=>{const g=gn(d),first=g!==cur;cur=g;return h`<div key=${e.id+d}>${first&&h`<h4 className="ae-g">${g}</h4>`}<div className="li c ae" onClick=${()=>goDay(d)}><div className="ae-d"><b>${Number(d.slice(8))}</b><small>${wdS(d)}</small></div><div className="gr"><b>${e.name}</b><small>${e.time?e.time+(e.etime?"–"+e.etime:""):"Cả ngày"}${e.loc?" · "+e.loc:""}${e.note?" · "+String(e.note).slice(0,60):""}</small></div><${CalTag} n=${e.cal} c=${calColor(e.cal)}/><${Cd} d=${d}/><div className="ae-a"><button className="btn s" onClick=${x=>{x.stopPropagation();setModal({k:"ev",d:e})}}>Sửa</button><button className="btn d" onClick=${x=>{x.stopPropagation();delEv(e)}}>Xóa</button></div></div></div>`}):h`<${Empty} t="Chưa có sự kiện sắp tới"/>`}
      ${occ.length>evN&&h`<div className="acts"><button className="btn s" onClick=${()=>setEvN(evN+40)}>Tải thêm (${occ.length-evN} còn lại)</button></div>`}</div>
     <small>Sự kiện đã diễn ra vẫn được lưu và xem được trong Lịch. Bộ lọc nhãn chỉ là công cụ bổ trợ, mặc định hiện tất cả.</small></div>`};
 
@@ -1104,7 +1126,7 @@ function App(){
 
  const overview=()=>h`<div><${Head} t="Chào ngày mới ✦" s="Thời gian, tài chính và hành trình trưởng thành — trong một không gian tĩnh."/><${Ink}/>
   
-  <div className="g21"><div className="card upc"><div className="ch"><h3>Sắp tới</h3><div className="row"><button className="lk" onClick=${()=>{setPage("calendar");setMode("all")}}>Tất cả sự kiện →</button><button className="lk" onClick=${()=>{setPage("calendar");setMode("month")}}>Lịch →</button></div></div>${upcoming.length?upcoming.map(([d,e],i)=>h`<button className=${"up"+(i===0?" nx":"")} key=${e.id+d} onClick=${()=>goDay(d)}><span className="up-d"><b>${d.slice(8,10)}.${d.slice(5,7)}</b><small>${wdOf(d)}</small>${d.slice(0,4)!==today().slice(0,4)&&h`<small className="up-y">${d.slice(0,4)}</small>`}</span><span className="gr"><b>${e.name}</b><small>${d===today()?"Hôm nay · ":d===addD(today(),1)?"Ngày mai · ":""}${e.time?e.time+(e.etime?"–"+e.etime:""):"Cả ngày"}${e.loc?" · "+e.loc:""}</small>${e.note&&h`<small className="up-n">${String(e.note).slice(0,70)}</small>`}</span><${CalTag} n=${e.cal} c=${calColor(e.cal)}/></button>`):h`<${Empty} t="Chưa có sự kiện sắp tới"/>`}</div>
+  <div className="g21"><div className="card upc"><div className="ch"><h3>Sắp tới</h3><div className="row"><button className="lk" onClick=${()=>{setPage("calendar");setMode("all")}}>Tất cả sự kiện →</button><button className="lk" onClick=${()=>{setPage("calendar");setMode("month")}}>Lịch →</button></div></div>${upcoming.length?upcoming.map(([d,e],i)=>h`<button className=${"up"+(i===0?" nx":"")} key=${e.id+d} onClick=${()=>goDay(d)}><span className="up-d"><b>${d.slice(8,10)}.${d.slice(5,7)}</b><small>${wdOf(d)}</small>${d.slice(0,4)!==today().slice(0,4)&&h`<small className="up-y">${d.slice(0,4)}</small>`}</span><span className="gr"><b>${e.name}</b><small>${d===today()?"Hôm nay · ":d===addD(today(),1)?"Ngày mai · ":""}${e.time?e.time+(e.etime?"–"+e.etime:""):"Cả ngày"}${e.loc?" · "+e.loc:""}</small>${e.note&&h`<small className="up-n">${String(e.note).slice(0,70)}</small>`}</span><${CalTag} n=${e.cal} c=${calColor(e.cal)}/><${Cd} d=${d}/></button>`):h`<${Empty} t="Chưa có sự kiện sắp tới"/>`}</div>
   <div className="card"><div className="ch"><h3>Hôm nay</h3><button className="lk" onClick=${()=>{setSel(today());setPage("daily")}}>Daily Checkup →</button></div>
    ${(()=>{const dd=days[today()]||{t:[]};const n=dd.t.filter(x=>x.done).length;return h`<div><div className="bar"><i style=${{width:(dd.t.length?n/dd.t.length*100:0)+"%"}}/></div><small>${n}/${dd.t.length} công việc · ${core.habits.filter(x=>dd.h&&dd.h[x.id]).length}/${core.habits.length} thói quen</small></div>`})()}
    ${holiday(today())&&h`<small>🇻🇳 ${holiday(today())}</small>`}</div></div>
